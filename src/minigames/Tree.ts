@@ -6,7 +6,7 @@ import { NL } from '../i18n/nl';
 import { tile } from '../ui/Garden';
 import { textStyle } from '../ui/text';
 import type { Minigame, MinigameContext } from './Minigame';
-import { HITS_NEEDED, isHit, markerAt, zoneWidth } from './treeTiming';
+import { HITS_NEEDED, isHit, leanFor, markerAt, zoneWidth } from './treeTiming';
 
 const TREE = { x: GAME_WIDTH / 2 - 20, y: 380 };
 const AXE = { x: GAME_WIDTH / 2 + 84, y: 340 };
@@ -34,7 +34,7 @@ export class Tree implements Minigame {
     const zone = scene.add.rectangle(0, BAR.y, 0, BAR.height, color(PALETTE.leaf)).setOrigin(0);
     const marker = scene.add.rectangle(BAR.x, BAR.y - 8, 6, BAR.height + 16, color(PALETTE.outline)).setOrigin(0.5, 0);
     const pips = Array.from({ length: HITS_NEEDED }, (_, i) =>
-      scene.add.circle(GAME_WIDTH / 2 + (i - (HITS_NEEDED - 1) / 2) * 22, BAR.y + 50, 6).setStrokeStyle(2, color(PALETTE.outline)),
+      scene.add.circle(GAME_WIDTH / 2 + (i - (HITS_NEEDED - 1) / 2) * 24, BAR.y + 50, 6).setStrokeStyle(2, color(PALETTE.outline)),
     );
 
     let hits = 0;
@@ -79,7 +79,7 @@ export class Tree implements Minigame {
       showChops();
       scene.tweens.killTweensOf(axe);
       axe.setAngle(0);
-      this.chop(axe, tree, () => {
+      this.chop(axe, tree, leanFor(hits), () => {
         if (hits < HITS_NEEDED) {
           placeZone();
           busy = false;
@@ -93,7 +93,7 @@ export class Tree implements Minigame {
     scene.input.on('pointerdown', onTap);
   }
 
-  private chop(axe: Phaser.GameObjects.Image, tree: Phaser.GameObjects.Image, done: () => void) {
+  private chop(axe: Phaser.GameObjects.Image, tree: Phaser.GameObjects.Image, lean: number, done: () => void) {
     const { scene } = this.ctx;
     scene.tweens.chain({
       targets: axe,
@@ -106,7 +106,7 @@ export class Tree implements Minigame {
           onComplete: () => {
             scene.cameras.main.shake(120, 0.008);
             this.chips(TREE.x + 10, TREE.y - 20);
-            scene.tweens.add({ targets: tree, angle: { from: -3, to: 3 }, duration: 60, yoyo: true, repeat: 1, onComplete: () => tree.setAngle(0) });
+            scene.tweens.add({ targets: tree, angle: { from: lean - 3, to: lean + 3 }, duration: 60, yoyo: true, repeat: 1, onComplete: () => tree.setAngle(lean) });
           },
         },
         { angle: 0, duration: 200, delay: 120, onComplete: done },
