@@ -1,17 +1,8 @@
 import Phaser from 'phaser';
+import { SPOTS } from '../config/garden';
 import { spriteKey, tilesKey, type Season } from '../config/seasons';
 import { TILES_FRAME } from '../config/tiles';
 import type { GardenLook, Moestuin } from './gardenState';
-
-export type Spot = 'moestuin' | 'schuurtje' | 'tree';
-
-// Where things stand in the garden, in game coordinates. The zoom into a
-// minigame centres on these.
-export const SPOTS: Record<Spot, { x: number; y: number }> = {
-  tree: { x: 62, y: 250 },
-  schuurtje: { x: 226, y: 245 },
-  moestuin: { x: 160, y: 348 },
-};
 
 const SHED = { x: 258, y: 232 };
 const POST = { x: 196, y: 252 };

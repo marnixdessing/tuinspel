@@ -55,6 +55,10 @@ describe('rounds config', () => {
     expect(ROUNDS.map((r) => r.season)).toEqual(['zomer', 'herfst', 'winter', 'lente']);
   });
 
+  it('plays each minigame where it belongs in the garden', () => {
+    expect(ROUNDS.map((r) => r.spot)).toEqual(['moestuin', 'moestuin', 'schuurtje', 'tree']);
+  });
+
   it('shows each present number once', () => {
     expect(new Set(ROUNDS.map((r) => r.present)).size).toBe(ROUND_COUNT);
   });
