@@ -1,5 +1,5 @@
-// Colours sampled from the Kenney Tiny Farm tilesheet. Generated sprites and
-// season colour swaps only use these, so everything matches the pack.
+// Colours sampled from the Kenney Tiny Farm tilesheet. Generated sprites only
+// use these, so they match the pack; season swaps map these to new colours.
 export const PALETTE = {
   outline: '#3F2631',
   grass: '#84C669',

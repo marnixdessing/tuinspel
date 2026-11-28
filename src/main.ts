@@ -21,6 +21,5 @@ new Phaser.Game({
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
-  input: { activePointers: 2 },
   scene: [Boot, Title, Round, RoundEnd, Final],
 });

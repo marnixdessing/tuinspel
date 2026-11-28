@@ -75,23 +75,26 @@ export class Feeder implements Minigame {
       wipeLine(grid, x1, y1, x2, y2, BRUSH);
     };
 
+    const checkCleared = () => {
+      if (clearedFraction(grid) < CLEAR_ENOUGH) return;
+      cleared = true;
+      scene.input.off('pointerdown', onDown);
+      scene.input.off('pointermove', onMove);
+      scene.tweens.add({ targets: outline, alpha: 0, duration: 300 });
+      this.clearArea(snow);
+      this.offerFeeder();
+    };
     const onDown = (pointer: Phaser.Input.Pointer) => {
       if (cleared) return;
       last = { x: pointer.x, y: pointer.y };
       erase(pointer.x, pointer.y, pointer.x, pointer.y);
+      checkCleared();
     };
     const onMove = (pointer: Phaser.Input.Pointer) => {
       if (cleared || !last || !pointer.isDown) return;
       erase(last.x, last.y, pointer.x, pointer.y);
       last = { x: pointer.x, y: pointer.y };
-      if (clearedFraction(grid) >= CLEAR_ENOUGH) {
-        cleared = true;
-        scene.input.off('pointerdown', onDown);
-        scene.input.off('pointermove', onMove);
-        scene.tweens.add({ targets: outline, alpha: 0, duration: 300 });
-        this.clearArea(snow);
-        this.offerFeeder();
-      }
+      checkCleared();
     };
     const onUp = () => {
       last = undefined;

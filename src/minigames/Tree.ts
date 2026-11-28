@@ -33,7 +33,9 @@ export class Tree implements Minigame {
     scene.add.rectangle(BAR.x, BAR.y, BAR.width, BAR.height, color(PALETTE.soilLight)).setOrigin(0);
     const zone = scene.add.rectangle(0, BAR.y, 0, BAR.height, color(PALETTE.leaf)).setOrigin(0);
     const marker = scene.add.rectangle(BAR.x, BAR.y - 8, 6, BAR.height + 16, color(PALETTE.outline)).setOrigin(0.5, 0);
-    const chops = scene.add.text(GAME_WIDTH / 2, BAR.y + 50, '', textStyle(18)).setOrigin(0.5);
+    const pips = Array.from({ length: HITS_NEEDED }, (_, i) =>
+      scene.add.circle(GAME_WIDTH / 2 + (i - (HITS_NEEDED - 1) / 2) * 22, BAR.y + 50, 6).setStrokeStyle(2, color(PALETTE.outline)),
+    );
 
     let hits = 0;
     let misses = 0;
@@ -47,7 +49,8 @@ export class Tree implements Minigame {
       zone.setPosition(BAR.x + (center - width / 2) * BAR.width, BAR.y);
       zone.width = width * BAR.width;
     };
-    const showChops = () => chops.setText('●'.repeat(hits) + '○'.repeat(HITS_NEEDED - hits));
+    const showChops = () =>
+      pips.forEach((pip, i) => pip.setFillStyle(color(i < hits ? PALETTE.outline : PALETTE.soilLight)));
     placeZone();
     showChops();
 
@@ -57,6 +60,7 @@ export class Tree implements Minigame {
       marker.x = BAR.x + markerAt(elapsed, PERIOD_MS) * BAR.width;
     };
     scene.events.on('update', onUpdate);
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off('update', onUpdate));
 
     const onTap = () => {
       if (busy) return;
@@ -73,6 +77,8 @@ export class Tree implements Minigame {
 
       hits++;
       showChops();
+      scene.tweens.killTweensOf(axe);
+      axe.setAngle(0);
       this.chop(axe, tree, () => {
         if (hits < HITS_NEEDED) {
           placeZone();

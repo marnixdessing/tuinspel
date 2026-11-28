@@ -11,7 +11,7 @@ export interface SeasonText {
 
 export const NL = {
   title: {
-    name: 'De tuin van Marko',
+    name: `De tuin van ${NAME}`,
     tap: 'Tik om te starten',
     resume: 'Tik om verder te spelen',
     reset: 'Opnieuw begonnen',

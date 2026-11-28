@@ -13,7 +13,6 @@ export const TILES_FRAME = {
   bush: 39,
   bareTree: 2,
   bareTreeTall: 14,
-  bareTreeThin: 38,
   stump: 26,
   sunflower: 83,
   stones: 77,

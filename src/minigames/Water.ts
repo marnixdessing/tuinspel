@@ -71,11 +71,13 @@ export class Water implements Minigame {
       target = { x: pointer.x, y: pointer.y };
       can.setPosition(pointer.x, pointer.y - CAN_LIFT);
     });
-    scene.input.on('pointerup', () => {
+    const release = () => {
       if (!target) return;
       target = undefined;
       scene.tweens.add({ targets: can, x: CAN_HOME.x, y: CAN_HOME.y, angle: 0, duration: 250, ease: 'Sine.easeOut' });
-    });
+    };
+    scene.input.on('pointerup', release);
+    scene.input.on('pointerupoutside', release);
 
     const onUpdate = (time: number, delta: number) => {
       if (!target) return;
@@ -90,6 +92,7 @@ export class Water implements Minigame {
       if (plot.level === 1) this.perkUp(plot);
     };
     scene.events.on('update', onUpdate);
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off('update', onUpdate));
 
     this.finish = () => {
       scene.events.off('update', onUpdate);

@@ -47,6 +47,7 @@ export class Title extends Phaser.Scene {
 
     this.input.on('pointerdown', () => {
       didReset = false;
+      holdTimer?.remove();
       holdTimer = this.time.delayedCall(RESET_HOLD_MS, () => {
         didReset = true;
         reset();

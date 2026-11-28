@@ -13,7 +13,6 @@ const SPACING_X = 64;
 const SPACING_Y = 78;
 const TOP = 218;
 const CRATE = { x: GAME_WIDTH / 2, y: 500 };
-const HIT_SIZE = 56;
 
 // Herfst: tap the ripe corn to put it in the crate. Unripe plants only wobble.
 export class Harvest implements Minigame {
@@ -28,13 +27,15 @@ export class Harvest implements Minigame {
       .text(CRATE.x + 52, CRATE.y, `0/${RIPE}`, textStyle(20, PALETTE.white, { stroke: PALETTE.outline, strokeThickness: 5 }))
       .setOrigin(0, 0.5);
     let harvested = 0;
+    const plants: Phaser.GameObjects.Image[] = [];
 
     harvestField(Math.random).forEach((ripe, i) => {
       const x = left + (i % COLUMNS) * SPACING_X;
       const y = TOP + Math.floor(i / COLUMNS) * SPACING_Y;
       tile(scene, season, x, y + 8, TILES_FRAME.soil).setScale(3);
       const plant = tile(scene, 'zomer', x, y, ripe ? TILES_FRAME.cornRipe : TILES_FRAME.cornUnripe).setScale(3);
-      plant.setInteractive(new Phaser.Geom.Rectangle(0, 0, HIT_SIZE / 3, HIT_SIZE / 3), Phaser.Geom.Rectangle.Contains);
+      plant.setInteractive();
+      plants.push(plant);
 
       if (ripe) {
         scene.tweens.add({ targets: plant, angle: { from: -3, to: 3 }, duration: 900 + i * 37, yoyo: true, repeat: -1 });
@@ -60,7 +61,10 @@ export class Harvest implements Minigame {
             harvested++;
             counter.setText(`${harvested}/${RIPE}`);
             scene.tweens.add({ targets: crate, scaleY: { from: 3.4, to: 4 }, duration: 250, ease: 'Back.easeOut' });
-            if (harvested === RIPE) this.ctx.complete();
+            if (harvested === RIPE) {
+              plants.forEach((p) => p.active && p.disableInteractive());
+              this.ctx.complete();
+            }
           },
         });
       });

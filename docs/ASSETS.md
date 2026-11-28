@@ -17,7 +17,7 @@
 | Pine tree | 15 |
 | Small pine | 27 |
 | Bush | 39 |
-| Bare tree | 2, 14, 38 |
+| Bare tree | 2, 14 |
 | Tree stump | 26 |
 | Sunflower | 83 |
 | Stones | 77 |

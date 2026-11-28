@@ -18,7 +18,7 @@ function color(hex: string) {
 // tap again for the next one. Calls onDone after the last line.
 export class DialogueBox extends Phaser.GameObjects.Container {
   private readonly lineText: Phaser.GameObjects.Text;
-  private readonly more: Phaser.GameObjects.Text;
+  private readonly more: Phaser.GameObjects.Triangle;
   private lines: string[] = [];
   private index = 0;
   private shown = 0;
@@ -47,7 +47,9 @@ export class DialogueBox extends Phaser.GameObjects.Container {
       wordWrap: { width: GAME_WIDTH - MARGIN - 14 - textX, useAdvancedWrap: true },
       lineSpacing: 4,
     }));
-    this.more = scene.add.text(MARGIN + width - 18, HEIGHT - 26, '▼', textStyle(14)).setVisible(false);
+    this.more = scene.add
+      .triangle(MARGIN + width - 18, HEIGHT - 18, 0, 0, 12, 0, 6, 8, color(PALETTE.outline))
+      .setVisible(false);
     scene.tweens.add({ targets: this.more, alpha: 0.2, duration: 450, yoyo: true, repeat: -1 });
 
     this.add([panel, portrait, name, this.lineText, this.more]);

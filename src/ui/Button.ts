@@ -25,10 +25,21 @@ export class Button extends Phaser.GameObjects.Container {
 
     this.setSize(WIDTH, HEIGHT + 8);
     this.setInteractive({ useHandCursor: true });
-    this.on('pointerdown', () => draw(true));
-    this.on('pointerout', () => draw(false));
+    // Only a press that started on the button counts, so a tap that ends on it
+    // (for example the last tap of a dialogue) doesn't trigger it.
+    let pressed = false;
+    this.on('pointerdown', () => {
+      pressed = true;
+      draw(true);
+    });
+    this.on('pointerout', () => {
+      pressed = false;
+      draw(false);
+    });
     this.on('pointerup', () => {
       draw(false);
+      if (!pressed) return;
+      pressed = false;
       onTap();
     });
 
