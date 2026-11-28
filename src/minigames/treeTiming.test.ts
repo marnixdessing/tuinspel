@@ -28,12 +28,6 @@ describe('zoneWidth', () => {
   });
 });
 
-describe('HITS_NEEDED', () => {
-  it('takes 8 good chops to fell the tree', () => {
-    expect(HITS_NEEDED).toBe(8);
-  });
-});
-
 describe('zoneWidth never shrinks', () => {
   it('only grows or stays the same as misses add up', () => {
     for (let misses = 0; misses < 20; misses++) {

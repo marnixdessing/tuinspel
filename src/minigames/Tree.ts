@@ -17,7 +17,7 @@ function color(hex: string) {
   return Phaser.Display.Color.HexStringToColor(hex).color;
 }
 
-// Lente: tap when the marker is in the green zone. Three hits fell the tree;
+// Lente: tap when the marker is in the green zone. Eight hits fell the tree;
 // misses make the zone wider.
 export class Tree implements Minigame {
   constructor(private readonly ctx: MinigameContext) {}

@@ -31,6 +31,7 @@ interface Plot {
 export class Harvest implements Minigame {
   private plots: Plot[] = [];
   private harvested = 0;
+  private tapped = 0;
   private unripeStreak = 0;
   private crate!: Phaser.GameObjects.Image;
   private counter!: Phaser.GameObjects.Text;
@@ -59,7 +60,7 @@ export class Harvest implements Minigame {
 
   private scheduleSpawn(delay = Phaser.Math.Between(SPAWN_MS.min, SPAWN_MS.max)) {
     this.spawner = this.ctx.scene.time.delayedCall(delay, () => {
-      if (this.harvested >= RIPE_NEEDED) return;
+      if (this.tapped >= RIPE_NEEDED) return;
       const pop = choosePop(this.plots.map((p) => p.corn !== undefined), this.unripeStreak, Math.random);
       if (pop) {
         this.unripeStreak = pop.ripe ? 0 : this.unripeStreak + 1;
@@ -100,6 +101,8 @@ export class Harvest implements Minigame {
         this.notRipe(corn);
         return;
       }
+      if (this.tapped >= RIPE_NEEDED) return;
+      this.tapped++;
       stay.remove();
       corn.disableInteractive();
       plot.corn = undefined;
@@ -135,7 +138,9 @@ export class Harvest implements Minigame {
     scene.time.delayedCall(500, () => {
       scene.tweens.add({ targets: this.fieldObjects(), alpha: 0, duration: 300 });
       this.ctx.say(NL.minigame.sieveIntro, () => {
-        void requestMotion();
+        // iOS only grants motion access from a finger lifting, not from the
+        // touch that just closed the dialogue.
+        scene.input.once('pointerup', () => void requestMotion());
         new Sieve(this.ctx).start();
       });
     });
