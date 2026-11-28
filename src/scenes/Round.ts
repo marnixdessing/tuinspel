@@ -52,6 +52,10 @@ export class Round extends Phaser.Scene {
       scene: this,
       season,
       setHint: (value) => hint.setText(value),
+      say: (lines, done) => {
+        hint.setText('');
+        dialogue.show(lines, done);
+      },
       complete: () => {
         if (completed) return;
         completed = true;

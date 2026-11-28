@@ -51,6 +51,8 @@ export const NL = {
   minigame: {
     notRipe: 'Nog niet rijp!',
     dragFeeder: 'Sleep het vogelhuisje naar de paal.',
+    sieveIntro: ['Wat een maïs! Nu nog de zaadjes schoon zeven, dan is het kaf eruit.'],
+    sieveHint: 'Schud je telefoon of veeg de zeef heen en weer.',
     miss: 'Bijna!',
   },
   roundLabel: (n: number, total: number) => `Ronde ${n} van ${total}`,
