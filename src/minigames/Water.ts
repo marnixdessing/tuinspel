@@ -4,7 +4,7 @@ import { PALETTE } from '../config/palette';
 import { TILES_FRAME } from '../config/tiles';
 import { tile } from '../ui/Garden';
 import type { Minigame, MinigameContext } from './Minigame';
-import { fill } from './waterLevel';
+import { allGreen, step, type PlantState } from './waterLevel';
 
 const PLOTS = [
   [GAME_WIDTH / 2 - 90, 250],
@@ -21,12 +21,11 @@ const REACH = 46;
 const GRAB_RADIUS = 56;
 const BAR_WIDTH = 50;
 
-interface Plot {
+interface Plot extends PlantState {
   x: number;
   y: number;
   plant: Phaser.GameObjects.Image;
   bar: Phaser.GameObjects.Rectangle;
-  level: number;
 }
 
 function color(hex: string) {
@@ -34,7 +33,8 @@ function color(hex: string) {
 }
 
 // Zomer: drag the watering can to each dry plant and hold it there until the
-// plant perks up.
+// plant perks up. Plants slowly dry out again, so the player keeps switching
+// until all six are green at the same time.
 export class Water implements Minigame {
   private plots: Plot[] = [];
 
@@ -48,7 +48,7 @@ export class Water implements Minigame {
       const plant = tile(scene, 'zomer', x, y, TILES_FRAME.dryPlant).setScale(3);
       scene.add.rectangle(x, y - 38, BAR_WIDTH + 4, 10, color(PALETTE.outline));
       const bar = scene.add.rectangle(x - BAR_WIDTH / 2, y - 38, 0, 6, color(PALETTE.water)).setOrigin(0, 0.5);
-      return { x, y, plant, bar, level: 0 };
+      return { x, y, plant, bar, level: 0, green: false };
     });
 
     const can = tile(scene, 'zomer', CAN_HOME.x, CAN_HOME.y, TILES_FRAME.wateringCan).setScale(4).setDepth(20);
@@ -80,16 +80,19 @@ export class Water implements Minigame {
     scene.input.on('pointerupoutside', release);
 
     const onUpdate = (time: number, delta: number) => {
-      if (!target) return;
-      if (time - lastDrop > 70) {
+      if (target && time - lastDrop > 70) {
         lastDrop = time;
         this.drop(can.x - 30, can.y + 6, target.y);
       }
-      const plot = this.plots.find((p) => p.level < 1 && Phaser.Math.Distance.Between(p.x, p.y, target!.x, target!.y) < REACH);
-      if (!plot) return;
-      plot.level = fill(plot.level, delta);
-      plot.bar.width = BAR_WIDTH * plot.level;
-      if (plot.level === 1) this.perkUp(plot);
+      const watered = target && this.plots.find((p) => Phaser.Math.Distance.Between(p.x, p.y, target!.x, target!.y) < REACH);
+      for (const plot of this.plots) {
+        const wasGreen = plot.green;
+        Object.assign(plot, step(plot, delta, plot === watered));
+        plot.bar.width = BAR_WIDTH * plot.level;
+        if (plot.green && !wasGreen) this.perkUp(plot);
+        if (!plot.green && wasGreen) this.wilt(plot);
+      }
+      if (allGreen(this.plots)) this.finish();
     };
     scene.events.on('update', onUpdate);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off('update', onUpdate));
@@ -122,6 +125,12 @@ export class Water implements Minigame {
     plot.plant.setFrame(TILES_FRAME.wetPlant);
     plot.bar.setFillStyle(color(PALETTE.leaf));
     scene.tweens.add({ targets: plot.plant, scale: { from: 3.6, to: 3 }, duration: 350, ease: 'Back.easeOut' });
-    if (this.plots.every((p) => p.level === 1)) this.finish();
+  }
+
+  private wilt(plot: Plot) {
+    const { scene } = this.ctx;
+    plot.plant.setFrame(TILES_FRAME.dryPlant);
+    plot.bar.setFillStyle(color(PALETTE.water));
+    scene.tweens.add({ targets: plot.plant, scaleY: { from: 2.6, to: 3 }, duration: 300, ease: 'Sine.easeOut' });
   }
 }
