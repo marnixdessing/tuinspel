@@ -5,8 +5,6 @@ export interface MinigameContext {
   scene: Phaser.Scene;
   season: Season;
   setHint(text: string): void;
-  // Marko says something in the middle of the minigame.
-  say(lines: string[], done: () => void): void;
   complete(): void;
 }
 
