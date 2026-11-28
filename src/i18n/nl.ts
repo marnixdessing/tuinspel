@@ -32,7 +32,7 @@ export const NL = {
       start: [
         'Het is herfst en de zaden zijn rijp! Oogst alle rijpe planten. De groene zijn nog niet klaar.',
       ],
-      hint: 'Tik op de rijpe maïs.',
+      hint: 'Tik snel op de rijpe maïs als hij opduikt.',
       end: ['Wat een oogst! Alles is binnen.'],
     },
     winter: {
