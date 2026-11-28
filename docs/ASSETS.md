@@ -17,6 +17,7 @@
 | Pine tree | 15 |
 | Small pine | 27 |
 | Bush | 39 |
+| Seedling (spring moestuin) | 40 |
 | Bare tree | 2, 14 |
 | Tree stump | 26 |
 | Sunflower | 83 |
@@ -37,10 +38,17 @@ Sprites the pack doesn't have are defined as pixel grids in `src/config/sprites.
 | `bird-1`, `bird-2` (wing up, wing down) | 16 x 16 |
 | `feeder` (bird feeder) | 16 x 16 |
 | `post` (feeder post with hook) | 24 x 32 |
+| `shed` (schuurtje) | 24 x 24 |
+| `sieve` | 24 x 9 |
+| `bowl` | 20 x 5 |
 | `drop` (water drop) | 6 x 7 |
 
-To change one, edit its rows: one character per pixel, `.` is transparent, the other letters are listed in `SPRITE_COLORS`.
+Each drawn sprite also gets a copy per season with the season's colour swap (`shed-winter` has a snowy roof). To change one, edit its rows: one character per pixel, `.` is transparent, the other letters are listed in `SPRITE_COLORS`.
 
 ## Avatar
 
 `public/assets/avatar.png`: Marko's portrait, 64 x 64. Shown in the dialogue box.
+
+## The garden
+
+`src/garden/GardenMap.ts` draws the garden every screen shares: the pine (frame 15, a stump after spring), the `shed` and `post` sprites, and the moestuin of six soil plots. `src/garden/gardenState.ts` decides what the moestuin and feeder look like before and after each round. The barn tiles in the pack (90 to 131) were too big for a small shed at this scale, which is why the shed is drawn in code.

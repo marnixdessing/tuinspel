@@ -31,6 +31,10 @@ Scan it with a phone before printing.
 - Play through once on a phone, ideally the phone it will be played on.
 - Clear the save on that phone (hold the title for 3 seconds) so the game starts at the beginning.
 
+## Phone shake
+
+The herfst sieve can also be moved by shaking the phone. Browsers only give motion data to https pages, so this works on GitHub Pages but not on the dev server opened over the local network. iPhones ask for permission the first time. Dragging the sieve always works.
+
 ## Public repository
 
 The source, the avatar image and the present numbers are public. The game never names the presents, only their numbers.

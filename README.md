@@ -2,14 +2,16 @@
 
 A small Dutch garden game for a gift exchange. Four seasons, one minigame each. After every round the game says which present to open; then the player starts the next round when ready. Made for phones in portrait, opened through a QR code.
 
-| Round | Season | Minigame |
-|---|---|---|
-| 1 | Zomer | Drag the watering can to the six dry plants |
-| 2 | Herfst | Tap the eight ripe corn plants to harvest them |
-| 3 | Winter | Wipe the snow away, then hang the bird feeder on the post |
-| 4 | Lente | Tap when the marker is in the green zone to chop the tree |
+Every screen shows the same garden: a tree, a moestuin and a schuurtje with a feeder post. It changes colour with the season and shows what the player has done so far. Each round zooms into the part of the garden where its minigame happens, and back out when it's done.
 
-Nothing can be failed: every minigame always ends in success.
+| Round | Season | Spot | Minigame |
+|---|---|---|---|
+| 1 | Zomer | Moestuin | Drag the watering can to the six dry plants. Watered plants slowly dry out again, so keep switching until all six are green at the same time |
+| 2 | Herfst | Moestuin | Whack-a-mole: tap the ripe corn as it pops up until eight are in the crate. Then clean the seeds by dragging the sieve side to side, or by shaking the phone |
+| 3 | Winter | Schuurtje | Wipe the snow away, then hang the bird feeder on the post |
+| 4 | Lente | Tree | Tap when the marker is in the green zone; eight chops fell the tree |
+
+Nothing can be failed: every minigame always ends in success. The final screen has a "Opnieuw spelen" button that starts over.
 
 ## Running it
 
@@ -35,14 +37,15 @@ npm run build      # static site in dist/
 | What | Where |
 |---|---|
 | All Dutch text | `src/i18n/nl.ts` |
-| Rounds, seasons and the present number shown per round | `src/config/rounds.ts` |
+| Rounds, seasons, garden spot and the present number shown per round | `src/config/rounds.ts` |
+| The garden and how it looks after each round | `src/garden/`, spot positions in `src/config/garden.ts` |
 | Season colours | `src/config/seasons.ts` |
 | Sprites drawn in code, tile frame numbers | `src/config/sprites.ts`, `src/config/tiles.ts`, see `docs/ASSETS.md` |
 | Save and round flow | `src/state/` |
 | Scenes (title, round, end screen, final) | `src/scenes/` |
 | Minigames | `src/minigames/` |
 
-Each minigame is a class that gets a context (`scene`, `season`, `setHint`, `complete`) and calls `complete()` when done; `Round` handles the dialogue around it.
+Each minigame is a class that gets a context (`scene`, `season`, `setHint`, `say`, `complete`) and calls `complete()` when done; `Round` handles the zoom and the dialogue around it. Tuning values (drying speed, pop-up times, chops needed, sieve work) are constants at the top of the files in `src/minigames/`.
 
 ## Deploying
 
