@@ -2,12 +2,13 @@ import Phaser from 'phaser';
 import { AVATAR } from '../config/assets';
 import { GAME_WIDTH } from '../config/layout';
 import { PALETTE } from '../config/palette';
-import { TILES_FRAME } from '../config/tiles';
 import { NL } from '../i18n/nl';
 import { sceneFor } from '../state/flow';
 import { dispatch, progress, reset } from '../state/store';
 import { DialogueBox } from '../ui/DialogueBox';
-import { drawGarden, fadeIn, fadeTo, tile } from '../ui/Garden';
+import { drawGarden, fadeIn, fadeTo } from '../ui/Garden';
+import { drawGardenMap } from '../garden/GardenMap';
+import { titleLook } from '../garden/gardenState';
 import { textStyle } from '../ui/text';
 
 const RESET_HOLD_MS = 3000;
@@ -22,17 +23,17 @@ export class Title extends Phaser.Scene {
     drawGarden(this, 'zomer');
     const cx = GAME_WIDTH / 2;
 
+    drawGardenMap(this, titleLook());
+
     this.add
-      .text(cx, 130, NL.title.name, textStyle(30, PALETTE.outline, { align: 'center', wordWrap: { width: 280 } }))
+      .text(cx, 112, NL.title.name, textStyle(30, PALETTE.outline, { align: 'center', wordWrap: { width: 280 } }))
       .setOrigin(0.5);
 
-    this.add.rectangle(cx, 270, 136, 136, Phaser.Display.Color.HexStringToColor(PALETTE.outline).color);
-    this.add.image(cx, 270, AVATAR).setDisplaySize(128, 128);
-    [60, 260].forEach((x) => tile(this, 'zomer', x, 360, TILES_FRAME.sunflower));
-    [100, 220].forEach((x) => tile(this, 'zomer', x, 372, TILES_FRAME.wetPlant));
+    this.add.rectangle(cx, 456, 68, 68, Phaser.Display.Color.HexStringToColor(PALETTE.outline).color);
+    this.add.image(cx, 456, AVATAR).setDisplaySize(64, 64);
 
     const prompt = this.add
-      .text(cx, 460, progress().phase === 'intro' ? NL.title.tap : NL.title.resume, textStyle(18))
+      .text(cx, 524, progress().phase === 'intro' ? NL.title.tap : NL.title.resume, textStyle(18))
       .setOrigin(0.5);
     this.tweens.add({ targets: prompt, alpha: 0.3, duration: 700, yoyo: true, repeat: -1 });
 

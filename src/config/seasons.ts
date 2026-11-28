@@ -45,3 +45,8 @@ export const SEASON_LOOK: Record<Season, SeasonLook> = {
 export function tilesKey(season: Season): string {
   return `tiles-${season}`;
 }
+
+// Drawn sprites also get a recoloured copy per season, e.g. a snowy shed roof.
+export function spriteKey(key: string, season: Season): string {
+  return `${key}-${season}`;
+}

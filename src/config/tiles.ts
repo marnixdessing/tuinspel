@@ -15,5 +15,6 @@ export const TILES_FRAME = {
   bareTreeTall: 14,
   stump: 26,
   sunflower: 83,
+  seedling: 40,
   stones: 77,
 } as const;

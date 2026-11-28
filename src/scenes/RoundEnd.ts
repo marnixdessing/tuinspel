@@ -3,6 +3,8 @@ import { GAME_WIDTH } from '../config/layout';
 import { PALETTE } from '../config/palette';
 import { ROUNDS } from '../config/rounds';
 import { NL } from '../i18n/nl';
+import { drawGardenMap } from '../garden/GardenMap';
+import { gardenLook } from '../garden/gardenState';
 import { sceneFor } from '../state/flow';
 import { dispatch, progress } from '../state/store';
 import { Button } from '../ui/Button';
@@ -26,6 +28,7 @@ export class RoundEnd extends Phaser.Scene {
     const cx = GAME_WIDTH / 2;
 
     drawGarden(this, season);
+    drawGardenMap(this, gardenLook(round, true));
 
     const panel = this.add.graphics();
     panel.fillStyle(color(PALETTE.outline));
