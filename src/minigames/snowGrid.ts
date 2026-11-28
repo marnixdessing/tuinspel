@@ -12,10 +12,25 @@ export interface SnowGrid {
   cols: number;
   rows: number;
   cleared: boolean[];
+  // Fraction of a snowflake carried over between frames.
+  pendingFlakes: number;
 }
 
+export const SNOW_AREA: Area = { x: 50, y: 300, width: 220, height: 170 };
+export const GRID_COLS = 11;
+export const GRID_ROWS = 9;
+export const BRUSH_RADIUS = 20;
+export const CLEAR_ENOUGH = 0.9;
+
+// Snow keeps falling on the patch: hard at first, lighter the longer the round
+// takes, so it always gets done.
+const SNOWFALL_START = 60;
+const SNOWFALL_END = 3;
+const SNOWFALL_STEADY_UNTIL_MS = 10_000;
+const SNOWFALL_EASE_MS = 30_000;
+
 export function createSnowGrid(area: Area, cols: number, rows: number): SnowGrid {
-  return { area, cols, rows, cleared: new Array(cols * rows).fill(false) };
+  return { area, cols, rows, cleared: new Array(cols * rows).fill(false), pendingFlakes: 0 };
 }
 
 export function wipe(grid: SnowGrid, x: number, y: number, radius: number): void {
@@ -40,4 +55,35 @@ export function wipeLine(grid: SnowGrid, x1: number, y1: number, x2: number, y2:
 
 export function clearedFraction(grid: SnowGrid): number {
   return grid.cleared.filter(Boolean).length / grid.cleared.length;
+}
+
+// Flakes landing per second, spread over the whole grid.
+export function snowfallPerSecond(elapsedMs: number): number {
+  const t = Math.min(1, Math.max(0, elapsedMs - SNOWFALL_STEADY_UNTIL_MS) / SNOWFALL_EASE_MS);
+  return SNOWFALL_START + (SNOWFALL_END - SNOWFALL_START) * t;
+}
+
+// Returns the cleared cells that a flake lands on during this frame. The
+// caller covers them (after the flake has visibly landed).
+export function snowfall(grid: SnowGrid, deltaMs: number, elapsedMs: number, random: () => number): number[] {
+  grid.pendingFlakes += (snowfallPerSecond(elapsedMs) * deltaMs) / 1000;
+  const hits: number[] = [];
+  while (grid.pendingFlakes >= 1) {
+    grid.pendingFlakes--;
+    const cell = Math.floor(random() * grid.cleared.length);
+    if (grid.cleared[cell] && !hits.includes(cell)) hits.push(cell);
+  }
+  return hits;
+}
+
+export function cover(grid: SnowGrid, cell: number): void {
+  grid.cleared[cell] = false;
+}
+
+export function cellCenter(grid: SnowGrid, cell: number): { x: number; y: number } {
+  const { area, cols, rows } = grid;
+  return {
+    x: area.x + ((cell % cols) + 0.5) * (area.width / cols),
+    y: area.y + (Math.floor(cell / cols) + 0.5) * (area.height / rows),
+  };
 }

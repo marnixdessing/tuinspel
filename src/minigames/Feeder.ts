@@ -5,13 +5,25 @@ import { TILES_FRAME } from '../config/tiles';
 import { NL } from '../i18n/nl';
 import { tile } from '../ui/Garden';
 import type { Minigame, MinigameContext } from './Minigame';
-import { clearedFraction, createSnowGrid, wipeLine } from './snowGrid';
+import {
+  BRUSH_RADIUS as BRUSH,
+  cellCenter,
+  CLEAR_ENOUGH,
+  clearedFraction,
+  cover,
+  createSnowGrid,
+  GRID_COLS,
+  GRID_ROWS,
+  SNOW_AREA as AREA,
+  snowfall,
+  wipeLine,
+} from './snowGrid';
 
 const SNOW_TOP = 160;
-const AREA = { x: 50, y: 300, width: 220, height: 170 };
-const CLEAR_ENOUGH = 0.7;
-const BRUSH = 26;
-const BRUSH_KEY = 'snow-brush';
+const BRUSH_KEY = `snow-brush-${BRUSH}`;
+// Big enough to cover a whole grid cell, so what the player sees matches the grid.
+const PATCH_RADIUS = 14;
+const FLAKE_FALL_MS = 260;
 const POST = { x: 130, y: 330 };
 // The hook hangs from the end of the arm, column 20 of the 24 x 32 post sprite drawn at 4x.
 const HOOK = { x: POST.x + (20.5 - 12) * 4, y: POST.y - 64 + 20 };
@@ -23,7 +35,8 @@ function color(hex: string) {
   return Phaser.Display.Color.HexStringToColor(hex).color;
 }
 
-// Winter: wipe the snow off the marked patch, then hang the bird feeder on the post.
+// Winter: wipe the snow off the marked patch while more snow keeps falling on
+// it (hard at first, lighter over time), then hang the bird feeder on the post.
 export class Feeder implements Minigame {
   constructor(private readonly ctx: MinigameContext) {}
 
@@ -61,7 +74,10 @@ export class Feeder implements Minigame {
 
     scene.add.image(POST.x, POST.y, 'post').setScale(4).setDepth(7);
 
-    const grid = createSnowGrid(AREA, 11, 9);
+    const grid = createSnowGrid(AREA, GRID_COLS, GRID_ROWS);
+    const barBack = scene.add.rectangle(AREA.x - 2, AREA.y - 16, AREA.width + 4, 10, color(PALETTE.outline)).setOrigin(0).setDepth(6);
+    const bar = scene.add.rectangle(AREA.x, AREA.y - 14, 0, 6, color(PALETTE.water)).setOrigin(0).setDepth(6);
+    const showProgress = () => (bar.width = AREA.width * Math.min(1, clearedFraction(grid) / CLEAR_ENOUGH));
     let last: { x: number; y: number } | undefined;
     let cleared = false;
 
@@ -75,9 +91,44 @@ export class Feeder implements Minigame {
       wipeLine(grid, x1, y1, x2, y2, BRUSH);
     };
 
+    const patch = scene.make.graphics({}, false);
+    const landFlake = (cell: number) => {
+      const { x, y } = cellCenter(grid, cell);
+      const flake = scene.add.rectangle(x, y - 50, 3, 3, color(PALETTE.white)).setDepth(8);
+      scene.tweens.add({
+        targets: flake,
+        y,
+        duration: FLAKE_FALL_MS,
+        onComplete: () => {
+          flake.destroy();
+          if (cleared || !grid.cleared[cell]) return;
+          cover(grid, cell);
+          patch.clear().fillStyle(color(PALETTE.snow)).fillCircle(x, y - SNOW_TOP, PATCH_RADIUS);
+          patch.fillStyle(color(PALETTE.white)).fillRect(x - 4, y - SNOW_TOP - 3, 2, 2);
+          snow.draw(patch);
+          showProgress();
+        },
+      });
+    };
+
+    let elapsed = 0;
+    const onUpdate = (_time: number, delta: number) => {
+      if (cleared) return;
+      elapsed += delta;
+      snowfall(grid, delta, elapsed, Math.random).forEach(landFlake);
+    };
+    scene.events.on('update', onUpdate);
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      scene.events.off('update', onUpdate);
+      patch.destroy();
+    });
+
     const checkCleared = () => {
+      showProgress();
       if (clearedFraction(grid) < CLEAR_ENOUGH) return;
       cleared = true;
+      scene.events.off('update', onUpdate);
+      scene.tweens.add({ targets: [bar, barBack], alpha: 0, duration: 300 });
       scene.input.off('pointerdown', onDown);
       scene.input.off('pointermove', onMove);
       scene.tweens.add({ targets: outline, alpha: 0, duration: 300 });
