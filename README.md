@@ -7,11 +7,11 @@ Every screen shows the same garden: a tree, a moestuin and a schuurtje with a fe
 | Round | Season | Spot | Minigame |
 |---|---|---|---|
 | 1 | Zomer | Moestuin | Drag the watering can to the six dry plants. Watered plants dry out again and wilt when they run low, after which they need filling up completely. Drying is too fast to win in the first 30 seconds and slows down the longer the round takes, so it always ends; all six have to be green at the same time |
-| 2 | Herfst | Moestuin | Whack-a-mole: tap the ripe corn as it pops up until eight are in the crate. Then clean the seeds by dragging the sieve side to side, or by shaking the phone |
+| 2 | Herfst | Moestuin | Whack-a-mole: tap the ripe corn as it pops up until eight are in the crate. Then drag bulbs into the six plots while an edelhert keeps coming to eat them; tap it to chase it off. An eaten bulb has to be planted again. The deer comes less often over time, so it always ends; all six have to be planted at the same time |
 | 3 | Winter | Schuurtje | Wipe 90% of the marked patch clear while snow keeps falling back on it (heavily at first, lighter over time, so it always ends), then hang the bird feeder on the post |
 | 4 | Lente | Tree | Tap when the marker is in the green zone; eight chops fell the tree |
 
-Nothing can be failed: every minigame always ends in success. The final screen has a "Opnieuw spelen" button that starts over.
+Nothing can be failed: every minigame always ends in success. The final screen has a "Opnieuw spelen" button that starts over, and a "Minispellen" button that opens a menu with every minigame to play on its own. That includes the sieve: drag the sieve side to side, or shake the phone, until the seeds are clean. Playing from the menu skips the story and doesn't change the saved progress.
 
 ## Running it
 
@@ -37,15 +37,15 @@ npm run build      # static site in dist/
 | What | Where |
 |---|---|
 | All Dutch text | `src/i18n/nl.ts` |
-| Rounds, seasons, garden spot and the present number shown per round | `src/config/rounds.ts` |
+| Rounds (their minigames, season, garden spot and present number) and the season and spot each minigame uses in the menu | `src/config/rounds.ts` |
 | The garden and how it looks after each round | `src/garden/`, spot positions in `src/config/garden.ts` |
 | Season colours | `src/config/seasons.ts` |
 | Sprites drawn in code, tile frame numbers | `src/config/sprites.ts`, `src/config/tiles.ts`, see `docs/ASSETS.md` |
 | Save and round flow | `src/state/` |
-| Scenes (title, round, end screen, final) | `src/scenes/` |
+| Scenes (title, round, end screen, final, minigame menu) | `src/scenes/` |
 | Minigames | `src/minigames/` |
 
-Each minigame is a class that gets a context (`scene`, `season`, `setHint`, `say`, `complete`) and calls `complete()` when done; `Round` handles the zoom and the dialogue around it. Tuning values (drying speed, pop-up times, chops needed, sieve work) are constants at the top of the files in `src/minigames/`.
+Each minigame is a class that gets a context (`scene`, `season`, `setHint`, `complete`) and calls `complete()` when done. A round can have more than one: `Round` plays them in order, with a line from Marko (`NL.minigame.intro`) before each one after the first, and handles the zoom and the dialogue around them. Tuning values (drying speed, pop-up times, deer visits, chops needed, sieve work) are constants at the top of the files in `src/minigames/`.
 
 ## Deploying
 

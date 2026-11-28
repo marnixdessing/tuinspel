@@ -33,7 +33,7 @@ Scan it with a phone before printing.
 
 ## Phone shake
 
-The herfst sieve can also be moved by shaking the phone. Browsers only give motion data to https pages, so this works on GitHub Pages but not on the dev server opened over the local network. iPhones ask for permission the first time. Dragging the sieve always works.
+The sieve (in the "Minispellen" menu) can also be moved by shaking the phone. Browsers only give motion data to https pages, so this works on GitHub Pages but not on the dev server opened over the local network. iPhones ask for permission the first time. Dragging the sieve always works.
 
 ## Public repository
 
