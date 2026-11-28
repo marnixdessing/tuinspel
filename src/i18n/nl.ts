@@ -65,6 +65,7 @@ export const NL = {
   final: {
     title: 'Fijne feestdagen!',
     lines: ['De tuin is weer in orde! Bedankt voor je hulp. Fijne feestdagen!'],
+    again: 'Opnieuw spelen',
   },
   rotate: 'Draai je telefoon',
 };

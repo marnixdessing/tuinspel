@@ -3,8 +3,10 @@ import { AVATAR } from '../config/assets';
 import { GAME_WIDTH } from '../config/layout';
 import { PALETTE } from '../config/palette';
 import { NL } from '../i18n/nl';
+import { reset } from '../state/store';
+import { Button } from '../ui/Button';
 import { DialogueBox } from '../ui/DialogueBox';
-import { drawGarden, fadeIn } from '../ui/Garden';
+import { drawGarden, fadeIn, fadeTo } from '../ui/Garden';
 import { textStyle } from '../ui/text';
 
 export class Final extends Phaser.Scene {
@@ -25,6 +27,10 @@ export class Final extends Phaser.Scene {
         .setOrigin(0.5)
         .setScale(0);
       this.tweens.add({ targets: title, scale: 1, duration: 500, ease: 'Back.easeOut' });
+      new Button(this, cx, 478, NL.final.again, () => {
+        reset();
+        fadeTo(this, 'Title');
+      });
     });
   }
 }
