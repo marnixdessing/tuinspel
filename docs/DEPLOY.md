@@ -1,0 +1,36 @@
+# Deploying
+
+The game is a static site, hosted on GitHub Pages and built by GitHub Actions on every push to `main`.
+
+## First time
+
+1. Create a **public** repository on a free personal GitHub account and push the project, with `main` as the default branch.
+2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push to `main` (or run the workflow by hand under **Actions → Deploy to GitHub Pages → Run workflow**).
+4. After the run, the game is live at `https://<user>.github.io/<repo>/`.
+
+The build uses relative paths (`base: './'`), so the repository name doesn't matter.
+
+## Every change after that
+
+Push to `main`. The workflow lints, runs the tests, builds and deploys. A failing test stops the deploy.
+
+## QR code
+
+Generate a PNG for the live URL to print with the poem:
+
+```sh
+npx qrcode -o qr.png "https://<user>.github.io/<repo>/"
+```
+
+Scan it with a phone before printing.
+
+## Before printing
+
+- Set the present numbers in `src/config/rounds.ts`.
+- Play through once on a phone, ideally the phone it will be played on.
+- Clear the save on that phone (hold the title for 3 seconds) so the game starts at the beginning.
+
+## Public repository
+
+The source, the avatar image and the present numbers are public. The game never names the presents, only their numbers.
