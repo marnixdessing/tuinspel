@@ -48,8 +48,7 @@ export class Harvest implements Minigame {
     this.crate = tile(scene, 'zomer', CRATE.x, CRATE.y, TILES_FRAME.crate).setScale(4).setDepth(10);
     this.counter = scene.add
       .text(CRATE.x + 52, CRATE.y, `0/${RIPE_NEEDED}`, textStyle(20, PALETTE.white, { stroke: PALETTE.outline, strokeThickness: 5 }))
-      .setOrigin(0, 0.5)
-      ;
+      .setOrigin(0, 0.5);
 
     this.scheduleSpawn(200);
   }
@@ -71,8 +70,7 @@ export class Harvest implements Minigame {
     const corn = tile(scene, 'zomer', plot.x, plot.y + 14, ripe ? TILES_FRAME.cornRipe : TILES_FRAME.cornUnripe)
       .setScale(SCALE, 0)
       .setOrigin(0.5, 1)
-      .setDepth(5)
-      ;
+      .setDepth(5);
     plot.corn = corn;
     corn.setInteractive();
 

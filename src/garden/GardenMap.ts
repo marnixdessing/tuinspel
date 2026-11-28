@@ -60,7 +60,7 @@ export function drawGardenMap(scene: Phaser.Scene, look: GardenLook): Phaser.Gam
     const y = SPOTS.moestuin.y + (Math.floor(i / 3) - 0.5) * PLOT;
     add(tile(scene, season, x, y + 4, TILES_FRAME.soil));
     if (plant && 'frame' in plant) add(tile(scene, 'zomer', x, y, plant.frame));
-    if (plant && 'sprite' in plant) add(scene.add.image(x, y + plant.dy, plant.sprite).setScale(2));
+    if (plant && 'sprite' in plant) add(scene.add.image(x, y + plant.dy, spriteKey(plant.sprite, season)).setScale(2));
   }
 
   return map;

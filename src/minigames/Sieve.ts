@@ -70,6 +70,7 @@ export class Sieve implements Minigame {
     });
     scene.input.on('pointerup', () => {
       lastX = undefined;
+      if (this.done) return;
       scene.tweens.add({ targets: sieve, angle: 0, duration: 150 });
     });
 

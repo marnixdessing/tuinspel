@@ -32,6 +32,8 @@ interface Hole {
   x: number;
   y: number;
   planted: boolean;
+  // A bulb is on its way into this hole.
+  reserved: boolean;
   mound: Phaser.GameObjects.Image;
 }
 
@@ -49,6 +51,7 @@ interface Deer {
 export class Bulbs implements Minigame {
   private holes: Hole[] = [];
   private deer?: Deer;
+  private basketBulb?: Phaser.GameObjects.Image;
   private visit?: Phaser.Time.TimerEvent;
   private startedAt = 0;
   private done = false;
@@ -64,7 +67,7 @@ export class Bulbs implements Minigame {
       const y = ROWS_Y[Math.floor(i / 3)];
       tile(scene, season, x, y, TILES_FRAME.soil).setScale(SCALE);
       const mound = scene.add.image(x, y + 10, 'mound').setScale(SCALE).setVisible(false);
-      return { x, y, planted: false, mound };
+      return { x, y, planted: false, reserved: false, mound };
     });
 
     tile(scene, 'zomer', BASKET.x, BASKET.y, TILES_FRAME.crate).setScale(SCALE).setDepth(10);
@@ -76,12 +79,13 @@ export class Bulbs implements Minigame {
     const { scene } = this.ctx;
     const bulb = scene.add.image(BASKET.x, BASKET.y - 24, 'bulb').setScale(SCALE).setDepth(11);
     bulb.setInteractive({ draggable: true });
+    this.basketBulb = bulb;
     scene.tweens.add({ targets: bulb, scale: { from: 0, to: SCALE }, duration: 200, ease: 'Back.easeOut' });
 
     bulb.on('drag', (_pointer: Phaser.Input.Pointer, x: number, y: number) => bulb.setPosition(x, y).setDepth(40));
     bulb.on('dragend', () => {
       const hole = this.holes.find(
-        (h) => !h.planted && Phaser.Math.Distance.Between(bulb.x, bulb.y, h.x, h.y) <= SNAP_DISTANCE,
+        (h) => !h.planted && !h.reserved && Phaser.Math.Distance.Between(bulb.x, bulb.y, h.x, h.y) <= SNAP_DISTANCE,
       );
       bulb.disableInteractive();
       if (!hole || this.done) {
@@ -89,6 +93,7 @@ export class Bulbs implements Minigame {
         if (!this.done) this.offerBulb();
         return;
       }
+      hole.reserved = true;
       this.offerBulb();
       scene.tweens.add({
         targets: bulb,
@@ -98,6 +103,7 @@ export class Bulbs implements Minigame {
         duration: 150,
         onComplete: () => {
           bulb.destroy();
+          hole.reserved = false;
           this.plant(hole);
         },
       });
@@ -242,6 +248,7 @@ export class Bulbs implements Minigame {
   private finish() {
     this.done = true;
     this.visit?.remove();
+    this.basketBulb?.disableInteractive().setVisible(false);
     this.leave(true);
     this.ctx.complete();
   }

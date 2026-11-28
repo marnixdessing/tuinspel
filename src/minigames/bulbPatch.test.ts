@@ -66,7 +66,7 @@ function play(plantMs: number, chaseEvery: number, limitMs: number): number | nu
       } else {
         visits++;
         if (chaseEvery > 0 && visits % chaseEvery === 0) {
-          deerAt = t + DEER_WALK_MS + deerDelay(t);
+          deerAt = t + DEER_WALK_MS + deerDelay(t + DEER_WALK_MS);
         } else {
           deer = { target, eatsAt: t + DEER_WALK_MS + DEER_EAT_MS, eaten: 0 };
         }

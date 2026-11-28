@@ -28,7 +28,9 @@ export function drawGarden(scene: Phaser.Scene, season: Season) {
   addWeather(scene, season);
 }
 
-export function fadeTo(scene: Phaser.Scene, key: string, data?: object) {
+// Phaser keeps a scene's previous data when it is started without any, so
+// always pass an object.
+export function fadeTo(scene: Phaser.Scene, key: string, data: object = {}) {
   scene.input.enabled = false;
   scene.cameras.main.fadeOut(250, 0, 0, 0);
   scene.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => scene.scene.start(key, data));
