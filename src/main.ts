@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from './config/layout';
+import { Boot } from './scenes/Boot';
 import { Hello } from './scenes/Hello';
 
 new Phaser.Game({
@@ -15,5 +16,5 @@ new Phaser.Game({
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
   input: { activePointers: 2 },
-  scene: [Hello],
+  scene: [Boot, Hello],
 });

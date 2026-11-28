@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
-import { GAME_HEIGHT, GAME_WIDTH } from '../config/layout';
+import { CELL } from '../config/layout';
+import { SEASONS, tilesKey } from '../config/seasons';
 
 export class Hello extends Phaser.Scene {
   constructor() {
@@ -7,8 +8,16 @@ export class Hello extends Phaser.Scene {
   }
 
   create() {
-    this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2, 'Hallo tuin! ëéï', { fontSize: '20px', color: '#3f2631' })
-      .setOrigin(0.5);
+    const frames = [0, 15, 27, 39, 42, 30, 2, 105];
+    SEASONS.forEach((season, row) => {
+      frames.forEach((frame, col) => {
+        this.add.image(CELL / 2 + col * CELL, CELL + row * CELL * 1.5, tilesKey(season), frame).setScale(2);
+      });
+    });
+    ['bird-1', 'bird-2', 'feeder', 'drop'].forEach((key, i) => {
+      this.add.image(CELL + i * CELL * 1.5, CELL * 8, key).setScale(2);
+    });
+    this.add.image(CELL * 7, CELL * 9, 'post').setScale(2);
+    this.add.image(CELL * 3, CELL * 12, 'avatar');
   }
 }

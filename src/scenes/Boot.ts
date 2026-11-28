@@ -1,0 +1,70 @@
+import Phaser from 'phaser';
+import { SEASON_LOOK, SEASONS, tilesKey } from '../config/seasons';
+import { SPRITE_COLORS, SPRITES } from '../config/sprites';
+import { TILE } from '../config/layout';
+import { swapColors } from '../gfx/paletteSwap';
+import { pixelSprite } from '../gfx/pixelSprite';
+
+export const TILES = 'tiles';
+export const AVATAR = 'avatar';
+export const PARTICLE = 'particle';
+
+export class Boot extends Phaser.Scene {
+  constructor() {
+    super('Boot');
+  }
+
+  preload() {
+    this.load.spritesheet(TILES, 'assets/kenney-tiny-farm/tilemap_packed.png', {
+      frameWidth: TILE,
+      frameHeight: TILE,
+    });
+    this.load.image(AVATAR, 'assets/avatar.png');
+  }
+
+  create() {
+    this.buildSeasonSheets();
+    this.buildSprites();
+    this.buildParticle();
+    this.scene.start('Hello');
+  }
+
+  private buildSeasonSheets() {
+    const source = this.textures.get(TILES).getSourceImage() as HTMLImageElement;
+    const { width, height } = source;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+    ctx.drawImage(source, 0, 0);
+    const original = ctx.getImageData(0, 0, width, height);
+
+    for (const season of SEASONS) {
+      const swapped = swapColors(original.data, SEASON_LOOK[season].swap);
+      const texture = this.textures.createCanvas(tilesKey(season), width, height)!;
+      texture.context.putImageData(new ImageData(swapped, width, height), 0, 0);
+      texture.refresh();
+      const columns = width / TILE;
+      const count = columns * (height / TILE);
+      for (let i = 0; i < count; i++) {
+        texture.add(i, 0, (i % columns) * TILE, Math.floor(i / columns) * TILE, TILE, TILE);
+      }
+    }
+  }
+
+  private buildSprites() {
+    for (const [key, rows] of Object.entries(SPRITES)) {
+      const { width, height, pixels } = pixelSprite(rows, SPRITE_COLORS);
+      const texture = this.textures.createCanvas(key, width, height)!;
+      texture.context.putImageData(new ImageData(pixels, width, height), 0, 0);
+      texture.refresh();
+    }
+  }
+
+  private buildParticle() {
+    const texture = this.textures.createCanvas(PARTICLE, 2, 2)!;
+    texture.context.fillStyle = '#ffffff';
+    texture.context.fillRect(0, 0, 2, 2);
+    texture.refresh();
+  }
+}
