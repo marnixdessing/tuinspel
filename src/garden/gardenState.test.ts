@@ -6,11 +6,11 @@ describe('gardenLook', () => {
     [0, false, { season: 'zomer', moestuin: 'dry', feeder: false, tree: 'full' }],
     [0, true, { season: 'zomer', moestuin: 'green', feeder: false, tree: 'full' }],
     [1, false, { season: 'herfst', moestuin: 'corn', feeder: false, tree: 'full' }],
-    [1, true, { season: 'herfst', moestuin: 'empty', feeder: false, tree: 'full' }],
+    [1, true, { season: 'herfst', moestuin: 'planted', feeder: false, tree: 'full' }],
     [2, false, { season: 'winter', moestuin: 'empty', feeder: false, tree: 'full' }],
     [2, true, { season: 'winter', moestuin: 'empty', feeder: true, tree: 'full' }],
-    [3, false, { season: 'lente', moestuin: 'seedlings', feeder: true, tree: 'full' }],
-    [3, true, { season: 'lente', moestuin: 'seedlings', feeder: true, tree: 'stump' }],
+    [3, false, { season: 'lente', moestuin: 'tulips', feeder: true, tree: 'full' }],
+    [3, true, { season: 'lente', moestuin: 'tulips', feeder: true, tree: 'stump' }],
   ] as const)('round %i, after=%s', (round, after, look) => {
     expect(gardenLook(round, after)).toEqual(look);
   });

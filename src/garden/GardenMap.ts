@@ -10,12 +10,14 @@ const POST = { x: 196, y: 252 };
 const HOOK = { x: POST.x + (20.5 - 12) * 2, y: POST.y - 32 + 10 };
 const PLOT = 32;
 
-const PLANT: Record<Moestuin, number | undefined> = {
-  dry: TILES_FRAME.dryPlant,
-  green: TILES_FRAME.wetPlant,
-  corn: TILES_FRAME.cornRipe,
+// What grows on each plot: a tile from the pack, a drawn sprite, or nothing.
+const PLANT: Record<Moestuin, { frame: number } | { sprite: string; dy: number } | undefined> = {
+  dry: { frame: TILES_FRAME.dryPlant },
+  green: { frame: TILES_FRAME.wetPlant },
+  corn: { frame: TILES_FRAME.cornRipe },
+  planted: { sprite: 'mound', dy: 8 },
   empty: undefined,
-  seedlings: TILES_FRAME.seedling,
+  tulips: { sprite: 'tulip', dy: -4 },
 };
 
 function tile(scene: Phaser.Scene, season: Season, x: number, y: number, frame: number, scale = 2) {
@@ -57,7 +59,8 @@ export function drawGardenMap(scene: Phaser.Scene, look: GardenLook): Phaser.Gam
     const x = SPOTS.moestuin.x + ((i % 3) - 1) * PLOT;
     const y = SPOTS.moestuin.y + (Math.floor(i / 3) - 0.5) * PLOT;
     add(tile(scene, season, x, y + 4, TILES_FRAME.soil));
-    if (plant !== undefined) add(tile(scene, 'zomer', x, y, plant));
+    if (plant && 'frame' in plant) add(tile(scene, 'zomer', x, y, plant.frame));
+    if (plant && 'sprite' in plant) add(scene.add.image(x, y + plant.dy, spriteKey(plant.sprite, season)).setScale(2));
   }
 
   return map;

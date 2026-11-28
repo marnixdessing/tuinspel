@@ -17,7 +17,6 @@
 | Pine tree | 15 |
 | Small pine | 27 |
 | Bush | 39 |
-| Seedling (spring moestuin) | 40 |
 | Bare tree | 2, 14 |
 | Tree stump | 26 |
 | Sunflower | 83 |
@@ -42,6 +41,10 @@ Sprites the pack doesn't have are defined as pixel grids in `src/config/sprites.
 | `sieve` | 24 x 9 |
 | `bowl` | 20 x 5 |
 | `drop` (water drop) | 6 x 7 |
+| `deer-1`, `deer-2` (edelhert, two walking frames) | 24 x 24 |
+| `bulb` (flower bulb) | 8 x 8 |
+| `mound` (soil over a planted bulb) | 12 x 5 |
+| `tulip` | 16 x 16 |
 
 Each drawn sprite also gets a copy per season with the season's colour swap (`shed-winter` has a snowy roof). To change one, edit its rows: one character per pixel, `.` is transparent, the other letters are listed in `SPRITE_COLORS`.
 
@@ -51,4 +54,4 @@ Each drawn sprite also gets a copy per season with the season's colour swap (`sh
 
 ## The garden
 
-`src/garden/GardenMap.ts` draws the garden every screen shares: the pine (frame 15, a stump after spring), the `shed` and `post` sprites, and the moestuin of six soil plots. `src/garden/gardenState.ts` decides what the moestuin and feeder look like before and after each round. The barn tiles in the pack (90 to 131) were too big for a small shed at this scale, which is why the shed is drawn in code.
+`src/garden/GardenMap.ts` draws the garden every screen shares: the pine (frame 15, a stump after spring), the `shed` and `post` sprites, and the moestuin of six soil plots. `src/garden/gardenState.ts` decides what the moestuin and feeder look like before and after each round: after the herfst round the plots show the `mound` sprite, and in spring and on the final screen they flower as `tulip`s. The barn tiles in the pack (90 to 131) were too big for a small shed at this scale, which is why the shed is drawn in code.

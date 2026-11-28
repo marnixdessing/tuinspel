@@ -1,9 +1,8 @@
 import Phaser from 'phaser';
 import { GAME_WIDTH } from '../config/layout';
 import { PALETTE } from '../config/palette';
-import { NL } from '../i18n/nl';
-import type { MinigameContext } from './Minigame';
-import { listenForShake } from './motion';
+import type { Minigame, MinigameContext } from './Minigame';
+import { listenForShake, requestMotion } from './motion';
 import { sieveProgress } from './sieveWork';
 
 const SIEVE = { x: GAME_WIDTH / 2, y: 300, minX: 80, maxX: GAME_WIDTH - 80 };
@@ -15,9 +14,9 @@ function color(hex: string) {
   return Phaser.Display.Color.HexStringToColor(hex).color;
 }
 
-// Second half of the herfst round: move the sieve side to side (or shake the
-// phone) until the chaff is out and the seeds are in the bowl.
-export class Sieve {
+// Move the sieve side to side (or shake the phone) until the chaff is out and
+// the seeds are in the bowl.
+export class Sieve implements Minigame {
   private progress = 0;
   private lastParticle = 0;
   private done = false;
@@ -26,7 +25,9 @@ export class Sieve {
 
   start() {
     const { scene } = this.ctx;
-    this.ctx.setHint(NL.minigame.sieveHint);
+    // iOS only grants motion access from a finger lifting, not from the touch
+    // that closed the dialogue or started the minigame.
+    scene.input.once('pointerup', () => void requestMotion());
 
     const bowl = scene.add.image(BOWL.x, BOWL.y, 'bowl').setScale(5);
     const pile = scene.add.rectangle(BOWL.x, BOWL.y - 10, 70, 0, color(PALETTE.yellow)).setOrigin(0.5, 1);
@@ -69,6 +70,7 @@ export class Sieve {
     });
     scene.input.on('pointerup', () => {
       lastX = undefined;
+      if (this.done) return;
       scene.tweens.add({ targets: sieve, angle: 0, duration: 150 });
     });
 

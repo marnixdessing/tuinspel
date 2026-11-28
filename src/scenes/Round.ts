@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { SPOTS, type Spot } from '../config/garden';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/layout';
 import { PALETTE } from '../config/palette';
-import { ROUNDS } from '../config/rounds';
+import { FREE_PLAY, ROUNDS, type MinigameKey } from '../config/rounds';
 import { drawGardenMap } from '../garden/GardenMap';
 import { gardenLook } from '../garden/gardenState';
 import { NL } from '../i18n/nl';
@@ -16,17 +16,21 @@ const ZOOM = 2.5;
 const ZOOM_MS = 700;
 const FADE_MS = 220;
 
-// One round: the garden with the problem dialogue, the minigame, then the
+// One round: the garden with the problem dialogue, the minigames, then the
 // garden again (now fixed) with the success dialogue, then the end screen.
+// With `free` set, it plays just that minigame from the menu, without the
+// story and without touching the saved progress.
 export class Round extends Phaser.Scene {
   constructor() {
     super('Round');
   }
 
-  create() {
+  create(data: { free?: MinigameKey }) {
     fadeIn(this);
-    const { round } = progress();
-    const { season, minigame, spot } = ROUNDS[round];
+    const { free } = data;
+    const round = free ? ROUNDS.findIndex((r) => r.season === FREE_PLAY[free].season) : progress().round;
+    const { season, spot } = free ? FREE_PLAY[free] : ROUNDS[round];
+    const minigames = free ? [free] : ROUNDS[round].minigames;
     const text = NL.seasons[season];
     const cx = GAME_WIDTH / 2;
 
@@ -34,8 +38,8 @@ export class Round extends Phaser.Scene {
     const before = drawGardenMap(this, gardenLook(round, false));
 
     const header = [
-      this.add.text(cx, 84, text.title, textStyle(26, PALETTE.outline)).setOrigin(0.5),
-      this.add.text(cx, 108, NL.roundLabel(round + 1, ROUNDS.length), textStyle(13)).setOrigin(0.5),
+      this.add.text(cx, 84, free ? NL.menu.games[free] : text.title, textStyle(26, PALETTE.outline)).setOrigin(0.5),
+      this.add.text(cx, 108, free ? '' : NL.roundLabel(round + 1, ROUNDS.length), textStyle(13)).setOrigin(0.5),
     ];
     const hint = this.add
       .text(cx, 138, '', textStyle(14, PALETTE.outline, { align: 'center', wordWrap: { width: 290 } }))
@@ -43,60 +47,79 @@ export class Round extends Phaser.Scene {
       .setDepth(50);
 
     const dialogue = new DialogueBox(this);
-    // Everything that exists before the minigame starts; whatever the minigame
-    // adds after this is hidden again when it's done.
-    let sceneBeforeGame: Set<Phaser.GameObjects.GameObject> = new Set();
-    let completed = false;
+    // Everything that exists before the first minigame starts; whatever the
+    // minigames add after this is hidden again when the round is done.
+    let sceneBeforeGames: Set<Phaser.GameObjects.GameObject> = new Set();
 
-    const game = new MINIGAMES[minigame]({
-      scene: this,
-      season,
-      setHint: (value) => hint.setText(value),
-      say: (lines, done) => {
-        hint.setText('');
-        dialogue.show(lines, done);
-      },
-      complete: () => {
-        if (completed) return;
-        completed = true;
-        hint.setText('');
-        this.time.delayedCall(900, () =>
-          this.zoomOut(
-            spot,
-            header,
-            () => {
-              this.children.list
-                .filter((o) => !sceneBeforeGame.has(o))
-                .forEach((o) => (o as Phaser.GameObjects.Image).setVisible(false));
-              drawGardenMap(this, gardenLook(round, true));
-            },
-            () =>
-              dialogue.show(text.end, () => {
-                dispatch('roundDone');
-                fadeTo(this, 'RoundEnd');
-              }),
-          ),
-        );
-      },
-    });
+    const finish = () =>
+      this.time.delayedCall(900, () =>
+        this.zoomOut(
+          spot,
+          header,
+          () => {
+            this.addedSince(sceneBeforeGames).forEach((o) => (o as Phaser.GameObjects.Image).setVisible(false));
+            drawGardenMap(this, gardenLook(round, true));
+          },
+          () =>
+            free
+              ? dialogue.show(NL.menu.done, () => fadeTo(this, 'Minigames'))
+              : dialogue.show(text.end, () => {
+                  dispatch('roundDone');
+                  fadeTo(this, 'RoundEnd');
+                }),
+        ),
+      );
 
-    dialogue.show(text.start, () =>
-      this.zoomIn(
-        spot,
-        header,
-        () => {
-          before.setVisible(false);
-          sceneBeforeGame = new Set(this.children.list);
-          game.start();
+    const play = (index: number) => {
+      const key = minigames[index];
+      const sceneBeforeGame = new Set(this.children.list);
+      let completed = false;
+      new MINIGAMES[key]({
+        scene: this,
+        season,
+        setHint: (value) => hint.setText(value),
+        complete: () => {
+          if (completed) return;
+          completed = true;
+          hint.setText('');
+          if (index === minigames.length - 1) {
+            finish();
+            return;
+          }
+          this.time.delayedCall(500, () => {
+            const previous = this.addedSince(sceneBeforeGame);
+            this.tweens.add({
+              targets: previous,
+              alpha: 0,
+              duration: 300,
+              onComplete: () => previous.forEach((o) => (o as Phaser.GameObjects.Image).setVisible(false)),
+            });
+            const lines = NL.minigame.intro[minigames[index + 1]];
+            if (lines) dialogue.show(lines, () => play(index + 1));
+            else play(index + 1);
+          });
         },
-        () => hint.setText(text.hint),
-      ),
-    );
+      }).start();
+      hint.setText(NL.hints[key]);
+    };
+
+    const zoomIn = () =>
+      this.zoomIn(spot, header, () => {
+        before.setVisible(false);
+        sceneBeforeGames = new Set(this.children.list);
+        play(0);
+      });
+    if (free) zoomIn();
+    else dialogue.show(text.start, zoomIn);
+  }
+
+  private addedSince(before: Set<Phaser.GameObjects.GameObject>) {
+    return this.children.list.filter((o) => !before.has(o));
   }
 
   // Zoom the camera into the minigame's spot in the garden, then fade over to
   // the minigame itself.
-  private zoomIn(spot: Spot, header: Phaser.GameObjects.Text[], swap: () => void, done: () => void) {
+  private zoomIn(spot: Spot, header: Phaser.GameObjects.Text[], swap: () => void) {
     const camera = this.cameras.main;
     const { x, y } = SPOTS[spot];
     header.forEach((h) => h.setAlpha(0));
@@ -109,7 +132,6 @@ export class Round extends Phaser.Scene {
         camera.setZoom(1).centerOn(GAME_WIDTH / 2, GAME_HEIGHT / 2);
         header.forEach((h) => h.setAlpha(1));
         camera.fadeIn(FADE_MS, 0, 0, 0);
-        camera.once(Phaser.Cameras.Scene2D.Events.FADE_IN_COMPLETE, done);
       });
     });
   }
