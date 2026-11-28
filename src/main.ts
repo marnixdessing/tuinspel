@@ -1,10 +1,13 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from './config/layout';
+import { NL } from './i18n/nl';
 import { Boot } from './scenes/Boot';
 import { Final } from './scenes/Final';
 import { Round } from './scenes/Round';
 import { RoundEnd } from './scenes/RoundEnd';
 import { Title } from './scenes/Title';
+
+document.querySelector('#rotate p')!.textContent = NL.rotate;
 
 new Phaser.Game({
   type: Phaser.AUTO,
