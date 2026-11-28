@@ -13,6 +13,7 @@ export const NL = {
   title: {
     name: 'De tuin van Marko',
     tap: 'Tik om te starten',
+    resume: 'Tik om verder te spelen',
     reset: 'Opnieuw begonnen',
   },
   intro: [
@@ -52,6 +53,7 @@ export const NL = {
     dragFeeder: 'Sleep het vogelhuisje naar de paal.',
     miss: 'Bijna!',
   },
+  roundLabel: (n: number, total: number) => `Ronde ${n} van ${total}`,
   roundEnd: {
     done: 'Deze ronde is klaar!',
     present: (n: number) => `Open cadeau nummer ${n}.`,

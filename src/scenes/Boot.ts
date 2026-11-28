@@ -26,7 +26,7 @@ export class Boot extends Phaser.Scene {
     this.buildSeasonSheets();
     this.buildSprites();
     this.buildParticle();
-    this.scene.start('Hello');
+    this.scene.start('Title');
   }
 
   private buildSeasonSheets() {

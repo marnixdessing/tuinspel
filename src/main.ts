@@ -1,7 +1,10 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from './config/layout';
 import { Boot } from './scenes/Boot';
-import { Hello } from './scenes/Hello';
+import { Final } from './scenes/Final';
+import { Round } from './scenes/Round';
+import { RoundEnd } from './scenes/RoundEnd';
+import { Title } from './scenes/Title';
 
 new Phaser.Game({
   type: Phaser.AUTO,
@@ -16,5 +19,5 @@ new Phaser.Game({
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
   input: { activePointers: 2 },
-  scene: [Boot, Hello],
+  scene: [Boot, Title, Round, RoundEnd, Final],
 });
