@@ -1,7 +1,7 @@
 import { ROUNDS } from '../config/rounds';
 import type { Season } from '../config/seasons';
 
-export type Moestuin = 'dry' | 'green' | 'corn' | 'empty' | 'seedlings';
+export type Moestuin = 'dry' | 'green' | 'corn' | 'planted' | 'empty' | 'tulips';
 
 export interface GardenLook {
   season: Season;
@@ -12,13 +12,14 @@ export interface GardenLook {
 
 const MOESTUIN: Record<Season, [before: Moestuin, after: Moestuin]> = {
   zomer: ['dry', 'green'],
-  herfst: ['corn', 'empty'],
+  herfst: ['corn', 'planted'],
   winter: ['empty', 'empty'],
-  lente: ['seedlings', 'seedlings'],
+  lente: ['tulips', 'tulips'],
 };
 
 // What the garden looks like before or after a round, so it shows what the
-// player has already done: watered, harvested, feeder hung, tree down.
+// player has already done: watered, harvested and planted, feeder hung, tree
+// down.
 export function gardenLook(round: number, after: boolean): GardenLook {
   const { season } = ROUNDS[round];
   const winter = ROUNDS.findIndex((r) => r.season === 'winter');
