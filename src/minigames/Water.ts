@@ -33,8 +33,8 @@ function color(hex: string) {
 }
 
 // Zomer: drag the watering can to each dry plant and hold it there until the
-// plant perks up. Plants slowly dry out again, so the player keeps switching
-// until all six are green at the same time.
+// plant perks up. Plants dry out again, quickly at first and slower as time
+// goes on, so the player keeps switching until all six are green at once.
 export class Water implements Minigame {
   private plots: Plot[] = [];
 
@@ -57,6 +57,7 @@ export class Water implements Minigame {
     let target: { x: number; y: number } | undefined;
     let lastDrop = 0;
     let done = false;
+    let elapsed = 0;
 
     scene.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       const nearCan = Phaser.Math.Distance.Between(pointer.x, pointer.y, can.x, can.y) < GRAB_RADIUS;
@@ -80,6 +81,7 @@ export class Water implements Minigame {
     scene.input.on('pointerupoutside', release);
 
     const onUpdate = (time: number, delta: number) => {
+      elapsed += delta;
       if (target && time - lastDrop > 70) {
         lastDrop = time;
         this.drop(can.x - 30, can.y + 6, target.y);
@@ -87,7 +89,7 @@ export class Water implements Minigame {
       const watered = target && this.plots.find((p) => Phaser.Math.Distance.Between(p.x, p.y, target!.x, target!.y) < REACH);
       for (const plot of this.plots) {
         const wasGreen = plot.green;
-        Object.assign(plot, step(plot, delta, plot === watered));
+        Object.assign(plot, step(plot, delta, plot === watered, elapsed));
         plot.bar.width = BAR_WIDTH * plot.level;
         if (plot.green && !wasGreen) this.perkUp(plot);
         if (!plot.green && wasGreen) this.wilt(plot);
