@@ -36,7 +36,7 @@ Sprites the pack doesn't have are defined as pixel grids in `src/config/sprites.
 |---|---|
 | `bird-1`, `bird-2` (wing up, wing down) | 16 x 16 |
 | `feeder` (bird feeder) | 16 x 16 |
-| `post` (feeder post with hook) | 16 x 32 |
+| `post` (feeder post with hook) | 24 x 32 |
 | `drop` (water drop) | 6 x 7 |
 
 To change one, edit its rows: one character per pixel, `.` is transparent, the other letters are listed in `SPRITE_COLORS`.

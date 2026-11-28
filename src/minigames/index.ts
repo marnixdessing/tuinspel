@@ -1,13 +1,13 @@
 import type { MinigameKey } from '../config/rounds';
-import type { MinigameClass } from './Minigame';
+import { Feeder } from './Feeder';
 import { Harvest } from './Harvest';
-import { Placeholder } from './Placeholder';
+import type { MinigameClass } from './Minigame';
 import { Tree } from './Tree';
 import { Water } from './Water';
 
 export const MINIGAMES: Record<MinigameKey, MinigameClass> = {
   water: Water,
   harvest: Harvest,
-  feeder: Placeholder,
+  feeder: Feeder,
   tree: Tree,
 };
