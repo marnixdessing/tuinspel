@@ -2,7 +2,7 @@ import type { Spot } from './garden';
 import type { Season } from './seasons';
 
 // Every minigame, in story order. The menu after the story lists them like this.
-export const MINIGAME_KEYS = ['water', 'harvest', 'sieve', 'feeder', 'tree'] as const;
+export const MINIGAME_KEYS = ['water', 'harvest', 'bulbs', 'sieve', 'feeder', 'tree'] as const;
 export type MinigameKey = (typeof MINIGAME_KEYS)[number];
 
 export interface RoundConfig {
@@ -17,7 +17,7 @@ export interface RoundConfig {
 
 export const ROUNDS: RoundConfig[] = [
   { season: 'zomer', minigames: ['water'], spot: 'moestuin', present: 1 },
-  { season: 'herfst', minigames: ['harvest', 'sieve'], spot: 'moestuin', present: 2 },
+  { season: 'herfst', minigames: ['harvest', 'bulbs'], spot: 'moestuin', present: 2 },
   { season: 'winter', minigames: ['feeder'], spot: 'schuurtje', present: 3 },
   { season: 'lente', minigames: ['tree'], spot: 'tree', present: 4 },
 ];
@@ -26,6 +26,7 @@ export const ROUNDS: RoundConfig[] = [
 export const FREE_PLAY: Record<MinigameKey, { season: Season; spot: Spot }> = {
   water: { season: 'zomer', spot: 'moestuin' },
   harvest: { season: 'herfst', spot: 'moestuin' },
+  bulbs: { season: 'herfst', spot: 'moestuin' },
   sieve: { season: 'herfst', spot: 'moestuin' },
   feeder: { season: 'winter', spot: 'schuurtje' },
   tree: { season: 'lente', spot: 'tree' },

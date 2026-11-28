@@ -31,7 +31,7 @@ export const NL = {
       start: [
         'Het is herfst en de zaden zijn rijp! Oogst alle rijpe planten. De groene zijn nog niet klaar.',
       ],
-      end: ['Wat een oogst! Alles is binnen.'],
+      end: ['Wat een oogst! En de bollen zitten veilig in de grond.'],
     },
     winter: {
       title: 'Winter',
@@ -49,13 +49,15 @@ export const NL = {
     dragFeeder: 'Sleep het vogelhuisje naar de paal.',
     // Said before a minigame that follows another in the same round.
     intro: {
-      sieve: ['Wat een maïs! Nu nog de zaadjes schoon zeven, dan is het kaf eruit.'],
+      bulbs: ['Wat een maïs! Nu nog de bloembollen erin, dan bloeit het in de lente. Pas op voor het edelhert, dat lust ze ook!'],
     } as Partial<Record<MinigameKey, string[]>>,
     miss: 'Bijna!',
+    chaseDeer: 'Wegwezen!',
   },
   hints: {
     water: 'Sleep de gieter naar een plant en houd hem even vast.',
     harvest: 'Tik snel op de rijpe maïs als hij opduikt.',
+    bulbs: 'Sleep de bollen in de grond. Tik op het hert om het weg te jagen.',
     sieve: 'Schud je telefoon of veeg de zeef heen en weer.',
     feeder: 'Veeg de sneeuw weg met je vinger.',
     tree: 'Tik als het streepje in het groene vak staat.',

@@ -3,6 +3,10 @@ import { NL } from '../i18n/nl';
 import { FREE_PLAY, MINIGAME_KEYS, ROUNDS } from './rounds';
 
 describe('rounds', () => {
+  it('herfst is harvesting, then planting bulbs', () => {
+    expect(ROUNDS.find((r) => r.season === 'herfst')?.minigames).toEqual(['harvest', 'bulbs']);
+  });
+
   it('every round has at least one minigame', () => {
     for (const round of ROUNDS) expect(round.minigames.length).toBeGreaterThan(0);
   });
