@@ -75,6 +75,20 @@ export const NL = {
     title: 'Fijne feestdagen!',
     lines: ['De tuin is weer in orde! Bedankt voor je hulp. Fijne feestdagen!'],
     again: 'Opnieuw spelen',
+    minigames: 'Minispellen',
+  },
+  menu: {
+    title: 'Minispellen',
+    back: 'Terug',
+    done: ['Goed gedaan!'],
+    games: {
+      water: 'Water geven',
+      harvest: 'Oogsten',
+      bulbs: 'Bloembollen',
+      sieve: 'Zeven',
+      feeder: 'Sneeuw en vogelhuisje',
+      tree: 'Boom hakken',
+    } satisfies Record<MinigameKey, string>,
   },
   rotate: 'Draai je telefoon',
 };

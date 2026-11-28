@@ -28,10 +28,10 @@ export function drawGarden(scene: Phaser.Scene, season: Season) {
   addWeather(scene, season);
 }
 
-export function fadeTo(scene: Phaser.Scene, key: string) {
+export function fadeTo(scene: Phaser.Scene, key: string, data?: object) {
   scene.input.enabled = false;
   scene.cameras.main.fadeOut(250, 0, 0, 0);
-  scene.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => scene.scene.start(key));
+  scene.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => scene.scene.start(key, data));
 }
 
 export function fadeIn(scene: Phaser.Scene) {

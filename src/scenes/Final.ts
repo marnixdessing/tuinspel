@@ -23,14 +23,15 @@ export class Final extends Phaser.Scene {
     const cx = GAME_WIDTH / 2;
 
     new DialogueBox(this).show(NL.final.lines, () => {
-      this.add.rectangle(cx, 444, 68, 68, Phaser.Display.Color.HexStringToColor(PALETTE.outline).color);
-      this.add.image(cx, 444, AVATAR).setDisplaySize(64, 64);
+      this.add.rectangle(cx, 418, 68, 68, Phaser.Display.Color.HexStringToColor(PALETTE.outline).color);
+      this.add.image(cx, 418, AVATAR).setDisplaySize(64, 64);
       const title = this.add
         .text(cx, 116, NL.final.title, textStyle(30, PALETTE.white, { stroke: PALETTE.outline, strokeThickness: 6 }))
         .setOrigin(0.5)
         .setScale(0);
       this.tweens.add({ targets: title, scale: 1, duration: 500, ease: 'Back.easeOut' });
-      new Button(this, cx, 526, NL.final.again, () => {
+      new Button(this, cx, 484, NL.final.minigames, () => fadeTo(this, 'Minigames'));
+      new Button(this, cx, 542, NL.final.again, () => {
         reset();
         fadeTo(this, 'Title');
       });

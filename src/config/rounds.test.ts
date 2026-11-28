@@ -17,8 +17,11 @@ describe('rounds', () => {
     }
   });
 
-  it('every minigame has a hint', () => {
-    for (const key of MINIGAME_KEYS) expect(NL.hints[key]).toBeTruthy();
+  it('every minigame has a hint and a name in the menu', () => {
+    for (const key of MINIGAME_KEYS) {
+      expect(NL.hints[key]).toBeTruthy();
+      expect(NL.menu.games[key]).toBeTruthy();
+    }
   });
 
   it('a minigame played on its own uses the season and spot of its round', () => {

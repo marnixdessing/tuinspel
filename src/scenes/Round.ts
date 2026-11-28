@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { SPOTS, type Spot } from '../config/garden';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/layout';
 import { PALETTE } from '../config/palette';
-import { ROUNDS } from '../config/rounds';
+import { FREE_PLAY, ROUNDS, type MinigameKey } from '../config/rounds';
 import { drawGardenMap } from '../garden/GardenMap';
 import { gardenLook } from '../garden/gardenState';
 import { NL } from '../i18n/nl';
@@ -16,17 +16,21 @@ const ZOOM = 2.5;
 const ZOOM_MS = 700;
 const FADE_MS = 220;
 
-// One round: the garden with the problem dialogue, the minigame, then the
+// One round: the garden with the problem dialogue, the minigames, then the
 // garden again (now fixed) with the success dialogue, then the end screen.
+// With `free` set, it plays just that minigame from the menu, without the
+// story and without touching the saved progress.
 export class Round extends Phaser.Scene {
   constructor() {
     super('Round');
   }
 
-  create() {
+  create(data: { free?: MinigameKey }) {
     fadeIn(this);
-    const { round } = progress();
-    const { season, minigames, spot } = ROUNDS[round];
+    const { free } = data;
+    const round = free ? ROUNDS.findIndex((r) => r.season === FREE_PLAY[free].season) : progress().round;
+    const { season, spot } = free ? FREE_PLAY[free] : ROUNDS[round];
+    const minigames = free ? [free] : ROUNDS[round].minigames;
     const text = NL.seasons[season];
     const cx = GAME_WIDTH / 2;
 
@@ -34,8 +38,8 @@ export class Round extends Phaser.Scene {
     const before = drawGardenMap(this, gardenLook(round, false));
 
     const header = [
-      this.add.text(cx, 84, text.title, textStyle(26, PALETTE.outline)).setOrigin(0.5),
-      this.add.text(cx, 108, NL.roundLabel(round + 1, ROUNDS.length), textStyle(13)).setOrigin(0.5),
+      this.add.text(cx, 84, free ? NL.menu.games[free] : text.title, textStyle(26, PALETTE.outline)).setOrigin(0.5),
+      this.add.text(cx, 108, free ? '' : NL.roundLabel(round + 1, ROUNDS.length), textStyle(13)).setOrigin(0.5),
     ];
     const hint = this.add
       .text(cx, 138, '', textStyle(14, PALETTE.outline, { align: 'center', wordWrap: { width: 290 } }))
@@ -57,10 +61,12 @@ export class Round extends Phaser.Scene {
             drawGardenMap(this, gardenLook(round, true));
           },
           () =>
-            dialogue.show(text.end, () => {
-              dispatch('roundDone');
-              fadeTo(this, 'RoundEnd');
-            }),
+            free
+              ? dialogue.show(NL.menu.done, () => fadeTo(this, 'Minigames'))
+              : dialogue.show(text.end, () => {
+                  dispatch('roundDone');
+                  fadeTo(this, 'RoundEnd');
+                }),
         ),
       );
 
@@ -97,13 +103,14 @@ export class Round extends Phaser.Scene {
       hint.setText(NL.hints[key]);
     };
 
-    dialogue.show(text.start, () =>
+    const zoomIn = () =>
       this.zoomIn(spot, header, () => {
         before.setVisible(false);
         sceneBeforeGames = new Set(this.children.list);
         play(0);
-      }),
-    );
+      });
+    if (free) zoomIn();
+    else dialogue.show(text.start, zoomIn);
   }
 
   private addedSince(before: Set<Phaser.GameObjects.GameObject>) {
