@@ -1,4 +1,5 @@
 import type { ColorMap } from '../gfx/paletteSwap';
+import { BLOSSOM } from './assets';
 import { PALETTE } from './palette';
 
 export const SEASONS = ['zomer', 'herfst', 'winter', 'lente'] as const;
@@ -7,14 +8,12 @@ export type Season = (typeof SEASONS)[number];
 export interface SeasonLook {
   swap: ColorMap;
   ground: string;
-  tint: number;
 }
 
 export const SEASON_LOOK: Record<Season, SeasonLook> = {
   zomer: {
     swap: {},
     ground: PALETTE.grass,
-    tint: 0xffffff,
   },
   herfst: {
     swap: {
@@ -24,7 +23,6 @@ export const SEASON_LOOK: Record<Season, SeasonLook> = {
       [PALETTE.leaf]: '#B8462E',
     },
     ground: '#D3A35B',
-    tint: 0xfff0dc,
   },
   winter: {
     swap: {
@@ -34,15 +32,13 @@ export const SEASON_LOOK: Record<Season, SeasonLook> = {
       [PALETTE.leaf]: '#5E8A72',
     },
     ground: PALETTE.snow,
-    tint: 0xe4ecff,
   },
   lente: {
     swap: {
       [PALETTE.grass]: '#94D46E',
-      [PALETTE.grassLight]: '#F6C3D8',
+      [PALETTE.grassLight]: BLOSSOM,
     },
     ground: '#94D46E',
-    tint: 0xffffff,
   },
 };
 

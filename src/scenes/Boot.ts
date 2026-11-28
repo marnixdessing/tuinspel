@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { AVATAR, FONT_URL, PARTICLE, TILES } from '../config/assets';
+import { AVATAR, FONT_URL, PARTICLE, PARTICLE_COLORS, TILES } from '../config/assets';
 import { SEASON_LOOK, SEASONS, tilesKey } from '../config/seasons';
 import { SPRITE_COLORS, SPRITES } from '../config/sprites';
 import { TILE } from '../config/layout';
@@ -61,10 +61,15 @@ export class Boot extends Phaser.Scene {
     }
   }
 
+  // One 2 x 2 frame per colour, named after the colour, so particles don't
+  // depend on tinting (which the canvas renderer doesn't support).
   private buildParticle() {
-    const texture = this.textures.createCanvas(PARTICLE, 2, 2)!;
-    texture.context.fillStyle = '#ffffff';
-    texture.context.fillRect(0, 0, 2, 2);
+    const texture = this.textures.createCanvas(PARTICLE, PARTICLE_COLORS.length * 2, 2)!;
+    PARTICLE_COLORS.forEach((hex, i) => {
+      texture.context.fillStyle = hex;
+      texture.context.fillRect(i * 2, 0, 2, 2);
+      texture.add(hex, 0, i * 2, 0, 2, 2);
+    });
     texture.refresh();
   }
 }

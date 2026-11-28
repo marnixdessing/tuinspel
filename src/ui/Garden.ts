@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { CELL, GAME_WIDTH } from '../config/layout';
 import { SEASON_LOOK, tilesKey, type Season } from '../config/seasons';
 import { TILES_FRAME } from '../config/tiles';
+import { addWeather } from './Weather';
 
 const TREE_ROW = [TILES_FRAME.pine, TILES_FRAME.pineSmall, TILES_FRAME.pine, TILES_FRAME.bush, TILES_FRAME.pine];
 const WINTER_TREE_ROW = [TILES_FRAME.pine, TILES_FRAME.bareTree, TILES_FRAME.pine, TILES_FRAME.bareTreeTall, TILES_FRAME.pine];
@@ -13,7 +14,7 @@ export function tile(scene: Phaser.Scene, season: Season, x: number, y: number, 
 // Season-coloured ground with a row of trees along the top edge. The middle
 // of the screen stays free for the minigame.
 export function drawGarden(scene: Phaser.Scene, season: Season) {
-  const { ground, tint } = SEASON_LOOK[season];
+  const { ground } = SEASON_LOOK[season];
   scene.cameras.main.setBackgroundColor(ground);
   // The bars around the canvas on tall phones blend in with the ground.
   document.body.style.background = ground;
@@ -24,9 +25,7 @@ export function drawGarden(scene: Phaser.Scene, season: Season) {
     tile(scene, season, CELL + col * CELL, CELL, row[(col + 2) % row.length]).setDepth(-1);
   }
 
-  if (tint !== 0xffffff) {
-    scene.add.rectangle(0, 0, GAME_WIDTH, 10000, tint, 0.12).setOrigin(0).setDepth(90).setBlendMode(Phaser.BlendModes.MULTIPLY);
-  }
+  addWeather(scene, season);
 }
 
 export function fadeTo(scene: Phaser.Scene, key: string) {
