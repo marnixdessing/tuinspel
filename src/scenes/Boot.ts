@@ -1,13 +1,12 @@
 import Phaser from 'phaser';
+import { AVATAR, FONT_URL, PARTICLE, TILES } from '../config/assets';
 import { SEASON_LOOK, SEASONS, tilesKey } from '../config/seasons';
 import { SPRITE_COLORS, SPRITES } from '../config/sprites';
 import { TILE } from '../config/layout';
 import { swapColors } from '../gfx/paletteSwap';
 import { pixelSprite } from '../gfx/pixelSprite';
+import { FONT_KEY } from '../ui/text';
 
-export const TILES = 'tiles';
-export const AVATAR = 'avatar';
-export const PARTICLE = 'particle';
 
 export class Boot extends Phaser.Scene {
   constructor() {
@@ -20,6 +19,7 @@ export class Boot extends Phaser.Scene {
       frameHeight: TILE,
     });
     this.load.image(AVATAR, 'assets/avatar.png');
+    this.load.font(FONT_KEY, FONT_URL);
   }
 
   create() {
