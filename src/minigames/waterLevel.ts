@@ -5,8 +5,8 @@ export const WILT_BELOW = 0.35;
 // six plants can't be kept green at once, then slows down the longer the
 // round goes on, so the game gets easier instead of ending in failure.
 const DRAIN_START_MS = 6000;
-const DRAIN_STEADY_UNTIL_MS = 20_000;
-const DRAIN_SLOWDOWN = 0.4;
+const DRAIN_STEADY_UNTIL_MS = 8_000;
+const DRAIN_SLOWDOWN = 1.2;
 
 export function drainMs(elapsedMs: number): number {
   return DRAIN_START_MS + Math.max(0, elapsedMs - DRAIN_STEADY_UNTIL_MS) * DRAIN_SLOWDOWN;
