@@ -61,8 +61,8 @@ describe('snowfall', () => {
   };
 
   it('falls fast at first and slower the longer the round takes', () => {
-    expect(snowfallPerSecond(60_000)).toBeLessThan(snowfallPerSecond(20_000));
-    expect(snowfallPerSecond(20_000)).toBeLessThanOrEqual(snowfallPerSecond(0));
+    expect(snowfallPerSecond(30_000)).toBeLessThan(snowfallPerSecond(10_000));
+    expect(snowfallPerSecond(10_000)).toBeLessThanOrEqual(snowfallPerSecond(0));
     expect(snowfallPerSecond(10 * 60_000)).toBeGreaterThan(0);
   });
 
@@ -114,13 +114,13 @@ describe('the snow round', () => {
     expect(CLEAR_ENOUGH).toBeGreaterThanOrEqual(0.9);
   });
 
-  it('cannot be cleared in the first 15 seconds, even swiping very fast', () => {
-    expect(play(200, 15_000)).toBeNull();
+  it('cannot be cleared in the first 10 seconds, even swiping very fast', () => {
+    expect(play(200, 10_000)).toBeNull();
   });
 
   it('a steady swiper always gets there', () => {
     const done = play(500, 5 * 60_000);
     expect(done).not.toBeNull();
-    expect(done!).toBeLessThan(60_000);
+    expect(done!).toBeLessThan(30_000);
   });
 });

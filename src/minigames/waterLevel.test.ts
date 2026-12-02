@@ -81,8 +81,8 @@ describe('the round', () => {
     ['round robin', roundRobin],
     ['lowest first', lowestFirst],
     ['not-green first', notGreenFirst],
-  ])('cannot be finished in the first 30 seconds, even instantly switching plants (%s)', (_name, strategy) => {
-    expect(play(strategy, 0, 30_000)).toBeNull();
+  ])('cannot be finished in the first 15 seconds, even instantly switching plants (%s)', (_name, strategy) => {
+    expect(play(strategy, 0, 15_000)).toBeNull();
   });
 
   it.each([
@@ -92,6 +92,6 @@ describe('the round', () => {
   ])('a steady player always finishes in the end (%s)', (_name, strategy) => {
     const done = play(strategy, 1000, 5 * 60_000);
     expect(done).not.toBeNull();
-    expect(done!).toBeLessThan(120_000);
+    expect(done!).toBeLessThan(60_000);
   });
 });

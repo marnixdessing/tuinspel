@@ -26,8 +26,8 @@ export const CLEAR_ENOUGH = 0.9;
 // takes, so it always gets done.
 const SNOWFALL_START = 60;
 const SNOWFALL_END = 3;
-const SNOWFALL_STEADY_UNTIL_MS = 10_000;
-const SNOWFALL_EASE_MS = 30_000;
+const SNOWFALL_STEADY_UNTIL_MS = 5_000;
+const SNOWFALL_EASE_MS = 15_000;
 
 export function createSnowGrid(area: Area, cols: number, rows: number): SnowGrid {
   return { area, cols, rows, cleared: new Array(cols * rows).fill(false), pendingFlakes: 0 };
