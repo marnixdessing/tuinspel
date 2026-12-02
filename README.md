@@ -7,7 +7,7 @@ Every screen shows the same garden: a tree, a moestuin and a schuurtje with a fe
 | Round | Season | Spot | Minigame |
 |---|---|---|---|
 | 1 | Zomer | Moestuin | Drag the watering can to the six dry plants. Watered plants dry out again and wilt when they run low, after which they need filling up completely. Drying is too fast to win in the first 15 seconds and slows down the longer the round takes, so it always ends; all six have to be green at the same time |
-| 2 | Herfst | Moestuin | Whack-a-mole: tap the ripe corn as it pops up until eight are in the crate. Then drag bulbs into the six plots while an edelhert keeps coming to eat them; tap it to chase it off. An eaten bulb has to be planted again. The deer comes less often over time, so it always ends; all six have to be planted at the same time |
+| 2 | Herfst | Moestuin | Whack-a-mole: tap the ripe corn as it pops up until eight are in the crate. Then drag bulbs from the crate (they can be grabbed anywhere on it) into the six plots while an edelhert keeps coming to eat them; tap it to chase it off. An eaten bulb has to be planted again. The deer comes less often over time, so it always ends; all six have to be planted at the same time |
 | 3 | Winter | Schuurtje | Wipe 90% of the marked patch clear while snow keeps falling back on it (heavily at first, lighter over time, so it always ends), then hang the bird feeder on the post |
 | 4 | Lente | Tree | Tap when the marker is in the green zone; eight chops fell the tree |
 
