@@ -22,6 +22,10 @@ const ROWS_Y = [262, 382];
 const BASKET = { x: GAME_WIDTH / 2, y: 500 };
 const SCALE = 4;
 const SNAP_DISTANCE = 44;
+const BULB_Y = BASKET.y - 24;
+const BULB_SIZE = 8;
+// The bulb can be picked up anywhere on the crate, not just on the bulb itself.
+const GRAB_AREA = { left: BASKET.x - 36, top: BULB_Y - 20, width: 72, height: 80 };
 // The deer's head is this far from the middle of the sprite, so it stands
 // beside a hole with its head over it.
 const HEAD_OFFSET = 32;
@@ -77,8 +81,17 @@ export class Bulbs implements Minigame {
 
   private offerBulb() {
     const { scene } = this.ctx;
-    const bulb = scene.add.image(BASKET.x, BASKET.y - 24, 'bulb').setScale(SCALE).setDepth(11);
-    bulb.setInteractive({ draggable: true });
+    const bulb = scene.add.image(BASKET.x, BULB_Y, 'bulb').setScale(SCALE).setDepth(11);
+    // The hit area is in the bulb's own unscaled pixels, measured from its top-left corner.
+    const left = BASKET.x - (BULB_SIZE * SCALE) / 2;
+    const top = BULB_Y - (BULB_SIZE * SCALE) / 2;
+    const grab = new Phaser.Geom.Rectangle(
+      (GRAB_AREA.left - left) / SCALE,
+      (GRAB_AREA.top - top) / SCALE,
+      GRAB_AREA.width / SCALE,
+      GRAB_AREA.height / SCALE,
+    );
+    bulb.setInteractive({ hitArea: grab, hitAreaCallback: Phaser.Geom.Rectangle.Contains, draggable: true });
     this.basketBulb = bulb;
     scene.tweens.add({ targets: bulb, scale: { from: 0, to: SCALE }, duration: 200, ease: 'Back.easeOut' });
 
