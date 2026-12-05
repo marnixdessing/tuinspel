@@ -6,9 +6,11 @@ import { NL } from '../i18n/nl';
 import { drawGardenMap } from '../garden/GardenMap';
 import { gardenLook } from '../garden/gardenState';
 import { sceneFor } from '../state/flow';
+import { isPassword } from '../state/password';
 import { dispatch, progress } from '../state/store';
 import { Button } from '../ui/Button';
 import { drawGarden, fadeIn, fadeTo } from '../ui/Garden';
+import { PasswordField } from '../ui/PasswordField';
 import { textStyle } from '../ui/text';
 
 function color(hex: string) {
@@ -23,7 +25,7 @@ export class RoundEnd extends Phaser.Scene {
   create() {
     fadeIn(this);
     const { round } = progress();
-    const { season, present } = ROUNDS[round];
+    const { season } = ROUNDS[round];
     const last = round === ROUNDS.length - 1;
     const cx = GAME_WIDTH / 2;
 
@@ -37,20 +39,48 @@ export class RoundEnd extends Phaser.Scene {
     panel.fillRoundedRect(20, 96, GAME_WIDTH - 40, 432, 9);
 
     this.add.text(cx, 132, NL.roundEnd.done, textStyle(22)).setOrigin(0.5);
-    const gift = this.drawPresent(cx, 236, present);
-    this.tweens.add({ targets: gift, angle: { from: -4, to: 4 }, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
 
-    this.add.text(cx, 334, NL.roundEnd.present(present), textStyle(20)).setOrigin(0.5);
+    if (last) {
+      this.showPresent(cx, 236, 334);
+      this.add
+        .text(cx, 390, NL.roundEnd.waitLast, textStyle(15, undefined, { align: 'center', wordWrap: { width: 250 } }))
+        .setOrigin(0.5);
+      new Button(this, cx, 478, NL.roundEnd.last, () => fadeTo(this, sceneFor(dispatch('next'))));
+      return;
+    }
+
+    // Kept in the upper half where possible: the phone's keyboard covers the rest.
+    this.showPresent(cx, 222, 298);
     this.add
-      .text(cx, 390, last ? NL.roundEnd.waitLast : NL.roundEnd.wait, textStyle(15, undefined, { align: 'center', wordWrap: { width: 250 } }))
+      .text(cx, 344, NL.roundEnd.passwordHint, textStyle(15, undefined, { align: 'center', wordWrap: { width: 250 } }))
       .setOrigin(0.5);
+    const wrong = this.add.text(cx, 442, '', textStyle(14, PALETTE.redDark)).setOrigin(0.5);
 
-    new Button(this, cx, 478, last ? NL.roundEnd.last : NL.roundEnd.next, () => {
+    let unlocked = false;
+    const tryPassword = () => {
+      if (unlocked) return;
+      if (!isPassword(field.value)) {
+        wrong.setText(NL.roundEnd.wrong);
+        field.shake();
+        return;
+      }
+      unlocked = true;
+      field.blur();
+      // The camera fade doesn't cover HTML on top of the canvas.
+      field.setVisible(false);
       fadeTo(this, sceneFor(dispatch('next')));
-    });
+    };
+    const field = new PasswordField(this, cx, 406, tryPassword, () => wrong.setText(''));
+    new Button(this, cx, 490, NL.roundEnd.next, tryPassword);
   }
 
-  private drawPresent(x: number, y: number, n: number) {
+  private showPresent(x: number, y: number, textY: number) {
+    const gift = this.drawPresent(x, y);
+    this.tweens.add({ targets: gift, angle: { from: -4, to: 4 }, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    this.add.text(x, textY, NL.roundEnd.present, textStyle(20)).setOrigin(0.5);
+  }
+
+  private drawPresent(x: number, y: number) {
     const box = this.add.container(x, y);
     const g = this.add.graphics();
     g.fillStyle(color(PALETTE.outline));
@@ -64,8 +94,7 @@ export class RoundEnd extends Phaser.Scene {
     g.fillRect(-8, -48, 16, 96);
     g.fillTriangle(0, -50, -28, -70, -20, -46);
     g.fillTriangle(0, -50, 28, -70, 20, -46);
-    const label = this.add.text(0, 10, String(n), textStyle(40, PALETTE.white, { stroke: PALETTE.outline, strokeThickness: 6 })).setOrigin(0.5);
-    box.add([g, label]);
+    box.add(g);
     return box;
   }
 }

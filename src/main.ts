@@ -13,6 +13,7 @@ document.querySelector('#rotate p')!.textContent = NL.rotate;
 new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
+  dom: { createContainer: true },
   width: GAME_WIDTH,
   height: GAME_HEIGHT,
   backgroundColor: '#84c669',

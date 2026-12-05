@@ -1,6 +1,6 @@
 # De tuin van Marko
 
-A small Dutch garden game for a gift exchange. Four seasons, one minigame each. After every round the game says which present to open; then the player starts the next round when ready. Made for phones in portrait, opened through a QR code.
+A small Dutch garden game for a gift exchange. Four seasons, one minigame each. Made for phones in portrait, opened through a QR code that comes with the first present, so the first round can be played right away. After every round the game says to open a present; the presents aren't numbered and can be opened in any order. The present opened after each of the first three rounds holds a password, and the next round only starts once one of them is typed in. Any of the three passwords works after any round, ignoring capitals, spaces and accents. After the last round the game goes on to the final screen without one.
 
 Every screen shows the same garden: a tree, a moestuin and a schuurtje with a feeder post. It changes colour with the season and shows what the player has done so far. Each round zooms into the part of the garden where its minigame happens, and back out when it's done.
 
@@ -28,8 +28,8 @@ npm run build      # static site in dist/
 
 ## Testing a round
 
-- `?round=N` (1 to 4) jumps straight to that round, e.g. `http://localhost:5173/?round=3`.
-- Progress is saved in `localStorage`. A refresh resumes where the player was: during a round the minigame starts over, on an end screen the end screen shows again.
+- `?round=N` (1 to 4) jumps straight to that round, e.g. `http://localhost:5173/?round=3`. This skips the passwords, also on the live site.
+- Progress is saved in `localStorage`. A refresh resumes where the player was: during a round the minigame starts over, on an end screen the end screen (and its password field) shows again.
 - Hold the title screen for 3 seconds to clear the save and start over.
 
 ## Where things are
@@ -37,11 +37,11 @@ npm run build      # static site in dist/
 | What | Where |
 |---|---|
 | All Dutch text | `src/i18n/nl.ts` |
-| Rounds (their minigames, season, garden spot and present number) and the season and spot each minigame uses in the menu | `src/config/rounds.ts` |
+| Rounds (their minigames, season and garden spot), the passwords, and the season and spot each minigame uses in the menu | `src/config/rounds.ts` |
 | The garden and how it looks after each round | `src/garden/`, spot positions in `src/config/garden.ts` |
 | Season colours | `src/config/seasons.ts` |
 | Sprites drawn in code, tile frame numbers | `src/config/sprites.ts`, `src/config/tiles.ts`, see `docs/ASSETS.md` |
-| Save and round flow | `src/state/` |
+| Save, round flow and the password check | `src/state/` |
 | Scenes (title, round, end screen, final, minigame menu) | `src/scenes/` |
 | Minigames | `src/minigames/` |
 

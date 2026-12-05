@@ -11,16 +11,18 @@ export interface RoundConfig {
   minigames: MinigameKey[];
   // Where in the garden the minigames happen.
   spot: Spot;
-  // The number shown on the end screen: which present to open after this round.
-  present: number;
 }
 
 export const ROUNDS: RoundConfig[] = [
-  { season: 'zomer', minigames: ['water'], spot: 'moestuin', present: 1 },
-  { season: 'herfst', minigames: ['harvest', 'bulbs'], spot: 'moestuin', present: 2 },
-  { season: 'winter', minigames: ['feeder'], spot: 'schuurtje', present: 3 },
-  { season: 'lente', minigames: ['tree'], spot: 'tree', present: 4 },
+  { season: 'zomer', minigames: ['water'], spot: 'moestuin' },
+  { season: 'herfst', minigames: ['harvest', 'bulbs'], spot: 'moestuin' },
+  { season: 'winter', minigames: ['feeder'], spot: 'schuurtje' },
+  { season: 'lente', minigames: ['tree'], spot: 'tree' },
 ];
+
+// One of these, found in the presents, starts the next round. Any of them
+// works after any round, so the presents can be opened in any order.
+export const PASSWORDS = ['multitool', 'ecoloog', 'vleermuis'];
 
 // Season and spot for a minigame played on its own from the menu.
 export const FREE_PLAY: Record<MinigameKey, { season: Season; spot: Spot }> = {

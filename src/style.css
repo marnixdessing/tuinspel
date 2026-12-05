@@ -25,6 +25,32 @@ body {
   image-rendering: pixelated;
 }
 
+/* The password field on the end screen. Sizes are in game pixels: the field
+   scales with the canvas. 16px or more keeps iOS from zooming in on focus. */
+input.password {
+  box-sizing: border-box;
+  width: 240px;
+  height: 44px;
+  padding: 0 12px;
+  border: 3px solid #3f2631;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #3f2631;
+  font: 20px 'Pixelify', sans-serif;
+  text-align: center;
+  outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+input.password::placeholder {
+  color: #8b9bb4;
+}
+
+input.password:focus {
+  border-color: #479f4a;
+}
+
 #rotate {
   display: none;
   position: fixed;
