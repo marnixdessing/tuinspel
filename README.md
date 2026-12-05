@@ -1,6 +1,6 @@
 # De tuin van Marko
 
-A small Dutch garden game for a gift exchange. Four seasons, one minigame each. Made for phones in portrait, opened through a QR code that comes with the first present, so the first round can be played right away. After every round the game says to open a present; the presents aren't numbered and can be opened in any order. Each of the first three holds a password, and the next round only starts once one of them is typed in. Any of the three passwords works after any round, ignoring capitals, spaces and accents. After the last round the game goes on to the final screen without one.
+A small Dutch garden game for a gift exchange. Four seasons, one minigame each. Made for phones in portrait, opened through a QR code that comes with the first present, so the first round can be played right away. After every round the game says to open a present; the presents aren't numbered and can be opened in any order. The present opened after each of the first three rounds holds a password, and the next round only starts once one of them is typed in. Any of the three passwords works after any round, ignoring capitals, spaces and accents. After the last round the game goes on to the final screen without one.
 
 Every screen shows the same garden: a tree, a moestuin and a schuurtje with a feeder post. It changes colour with the season and shows what the player has done so far. Each round zooms into the part of the garden where its minigame happens, and back out when it's done.
 
