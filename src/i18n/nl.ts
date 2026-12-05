@@ -66,6 +66,9 @@ export const NL = {
   roundEnd: {
     done: 'Deze ronde is klaar!',
     present: 'Open een cadeau.',
+    passwordHint: 'In het cadeau zit een wachtwoord. Typ het hier om verder te gaan.',
+    placeholder: 'wachtwoord',
+    wrong: 'Dat is niet het goede wachtwoord.',
     wait: 'Neem rustig de tijd om uit te pakken. Klaar voor het volgende seizoen?',
     waitLast: 'Neem rustig de tijd om uit te pakken.',
     next: 'Start volgende ronde',
