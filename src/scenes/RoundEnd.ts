@@ -66,9 +66,11 @@ export class RoundEnd extends Phaser.Scene {
       }
       unlocked = true;
       field.blur();
+      // The camera fade doesn't cover HTML on top of the canvas.
+      field.setVisible(false);
       fadeTo(this, sceneFor(dispatch('next')));
     };
-    const field = new PasswordField(this, cx, 406, tryPassword);
+    const field = new PasswordField(this, cx, 406, tryPassword, () => wrong.setText(''));
     new Button(this, cx, 490, NL.roundEnd.next, tryPassword);
   }
 
