@@ -65,7 +65,7 @@ export const NL = {
   roundLabel: (n: number, total: number) => `Ronde ${n} van ${total}`,
   roundEnd: {
     done: 'Deze ronde is klaar!',
-    present: (n: number) => `Open cadeau nummer ${n}.`,
+    present: 'Open een cadeau.',
     wait: 'Neem rustig de tijd om uit te pakken. Klaar voor het volgende seizoen?',
     waitLast: 'Neem rustig de tijd om uit te pakken.',
     next: 'Start volgende ronde',

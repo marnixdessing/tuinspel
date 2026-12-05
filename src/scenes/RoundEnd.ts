@@ -23,7 +23,7 @@ export class RoundEnd extends Phaser.Scene {
   create() {
     fadeIn(this);
     const { round } = progress();
-    const { season, present } = ROUNDS[round];
+    const { season } = ROUNDS[round];
     const last = round === ROUNDS.length - 1;
     const cx = GAME_WIDTH / 2;
 
@@ -37,10 +37,10 @@ export class RoundEnd extends Phaser.Scene {
     panel.fillRoundedRect(20, 96, GAME_WIDTH - 40, 432, 9);
 
     this.add.text(cx, 132, NL.roundEnd.done, textStyle(22)).setOrigin(0.5);
-    const gift = this.drawPresent(cx, 236, present);
+    const gift = this.drawPresent(cx, 236);
     this.tweens.add({ targets: gift, angle: { from: -4, to: 4 }, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
 
-    this.add.text(cx, 334, NL.roundEnd.present(present), textStyle(20)).setOrigin(0.5);
+    this.add.text(cx, 334, NL.roundEnd.present, textStyle(20)).setOrigin(0.5);
     this.add
       .text(cx, 390, last ? NL.roundEnd.waitLast : NL.roundEnd.wait, textStyle(15, undefined, { align: 'center', wordWrap: { width: 250 } }))
       .setOrigin(0.5);
@@ -50,7 +50,7 @@ export class RoundEnd extends Phaser.Scene {
     });
   }
 
-  private drawPresent(x: number, y: number, n: number) {
+  private drawPresent(x: number, y: number) {
     const box = this.add.container(x, y);
     const g = this.add.graphics();
     g.fillStyle(color(PALETTE.outline));
@@ -64,8 +64,7 @@ export class RoundEnd extends Phaser.Scene {
     g.fillRect(-8, -48, 16, 96);
     g.fillTriangle(0, -50, -28, -70, -20, -46);
     g.fillTriangle(0, -50, 28, -70, 20, -46);
-    const label = this.add.text(0, 10, String(n), textStyle(40, PALETTE.white, { stroke: PALETTE.outline, strokeThickness: 6 })).setOrigin(0.5);
-    box.add([g, label]);
+    box.add(g);
     return box;
   }
 }
