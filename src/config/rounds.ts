@@ -22,6 +22,10 @@ export const ROUNDS: RoundConfig[] = [
   { season: 'lente', minigames: ['tree'], spot: 'tree', present: 4 },
 ];
 
+// One of these, found in the presents, starts the next round. Any of them
+// works after any round, so the presents can be opened in any order.
+export const PASSWORDS = ['multitool', 'ecoloog', 'vleermuis'];
+
 // Season and spot for a minigame played on its own from the menu.
 export const FREE_PLAY: Record<MinigameKey, { season: Season; spot: Spot }> = {
   water: { season: 'zomer', spot: 'moestuin' },
