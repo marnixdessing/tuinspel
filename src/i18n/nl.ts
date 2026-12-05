@@ -65,8 +65,8 @@ export const NL = {
   roundLabel: (n: number, total: number) => `Ronde ${n} van ${total}`,
   roundEnd: {
     done: 'Deze ronde is klaar!',
-    present: 'Open een cadeau.',
-    passwordHint: 'In het cadeau zit een wachtwoord. Typ het hier om verder te gaan.',
+    present: 'Open het cadeau.',
+    passwordHint: 'In het volgende cadeau zit een wachtwoord. Typ het hier om verder te gaan.',
     placeholder: 'wachtwoord',
     wrong: 'Dat is niet het goede wachtwoord.',
     waitLast: 'Neem rustig de tijd om uit te pakken.',
