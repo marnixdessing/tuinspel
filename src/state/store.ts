@@ -1,3 +1,4 @@
+import { PASSWORDS_ENABLED } from '../config/features';
 import { advance, type FlowEvent } from './flow';
 import { loadProgress, progressFromUrl, resetProgress, saveProgress, type Progress, type StorageLike } from './save';
 
@@ -17,6 +18,8 @@ function storage(): StorageLike {
 }
 
 let current: Progress = progressFromUrl(window.location.search) ?? loadProgress(storage());
+// A save from a build with presents can stop on an end screen this build has no passwords for.
+if (!PASSWORDS_ENABLED && current.phase === 'end') current = advance(current, 'next');
 saveProgress(storage(), current);
 
 export function progress(): Progress {

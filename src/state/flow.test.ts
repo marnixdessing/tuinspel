@@ -11,7 +11,7 @@ describe('advance', () => {
   });
 
   it('shows the end screen when a round is done', () => {
-    expect(advance(at(2, 'playing'), 'roundDone')).toEqual(at(2, 'end'));
+    expect(advance(at(2, 'playing'), 'roundDone', true)).toEqual(at(2, 'end'));
   });
 
   it('goes to the next round from the end screen', () => {
@@ -28,11 +28,22 @@ describe('advance', () => {
     expect(advance(at(3, 'done'), 'next')).toEqual(at(3, 'done'));
   });
 
+  it('skips the end screen without presents', () => {
+    expect(advance(at(0, 'playing'), 'roundDone', false)).toEqual(at(1, 'playing'));
+    expect(advance(at(ROUND_COUNT - 1, 'playing'), 'roundDone', false)).toEqual(at(ROUND_COUNT - 1, 'done'));
+  });
+
+  it('walks through the whole game without presents', () => {
+    let progress = advance(at(0, 'intro'), 'introDone', false);
+    for (let i = 0; i < ROUND_COUNT; i++) progress = advance(progress, 'roundDone', false);
+    expect(progress.phase).toBe('done');
+  });
+
   it('walks through the whole game', () => {
     let progress = at(0, 'intro');
     progress = advance(progress, 'introDone');
     for (let i = 0; i < ROUND_COUNT; i++) {
-      progress = advance(advance(progress, 'roundDone'), 'next');
+      progress = advance(advance(progress, 'roundDone', true), 'next');
     }
     expect(progress.phase).toBe('done');
   });

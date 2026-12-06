@@ -7,6 +7,7 @@ import { drawGardenMap } from '../garden/GardenMap';
 import { gardenLook } from '../garden/gardenState';
 import { NL } from '../i18n/nl';
 import { MINIGAMES } from '../minigames';
+import { sceneFor } from '../state/flow';
 import { dispatch, progress } from '../state/store';
 import { DialogueBox } from '../ui/DialogueBox';
 import { drawGarden, fadeIn, fadeTo } from '../ui/Garden';
@@ -17,7 +18,8 @@ const ZOOM_MS = 700;
 const FADE_MS = 220;
 
 // One round: the garden with the problem dialogue, the minigames, then the
-// garden again (now fixed) with the success dialogue, then the end screen.
+// garden again (now fixed) with the success dialogue, then the end screen
+// (or the next round, when the build has no presents).
 // With `free` set, it plays just that minigame from the menu, without the
 // story and without touching the saved progress.
 export class Round extends Phaser.Scene {
@@ -64,8 +66,7 @@ export class Round extends Phaser.Scene {
             free
               ? dialogue.show(NL.menu.done, () => fadeTo(this, 'Minigames'))
               : dialogue.show(text.end, () => {
-                  dispatch('roundDone');
-                  fadeTo(this, 'RoundEnd');
+                  fadeTo(this, sceneFor(dispatch('roundDone')));
                 }),
         ),
       );

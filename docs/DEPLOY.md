@@ -15,6 +15,16 @@ The build uses relative paths (`base: './'`), so the repository name doesn't mat
 
 Push to `main`. The workflow lints, runs the tests, builds and deploys. A failing test stops the deploy.
 
+## Without presents
+
+To deploy a version that plays all rounds without stopping for a password, add this to the `npm run build` step in `.github/workflows/deploy.yml`:
+
+```yaml
+      - run: npm run build
+        env:
+          VITE_PASSWORDS: 'false'
+```
+
 ## QR code
 
 Generate a PNG for the live URL to print with the poem:

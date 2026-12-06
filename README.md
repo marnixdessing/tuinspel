@@ -2,6 +2,8 @@
 
 A small Dutch garden game for a gift exchange. Four seasons, one minigame each. Made for phones in portrait, opened through a QR code that comes with the first present, so the first round can be played right away. After every round the game says to open a present; the presents aren't numbered and can be opened in any order. The present opened after each of the first three rounds holds a password, and the next round only starts once one of them is typed in. Any of the three passwords works after any round, ignoring capitals, spaces and accents. After the last round the game goes on to the final screen without one.
 
+To play without presents, build with `VITE_PASSWORDS=false`. That build holds no passwords and skips the end screens: every round goes straight on to the next, and after the last one to the final screen.
+
 Every screen shows the same garden: a tree, a moestuin and a schuurtje with a feeder post. It changes colour with the season and shows what the player has done so far. Each round zooms into the part of the garden where its minigame happens, and back out when it's done.
 
 | Round | Season | Spot | Minigame |
@@ -24,6 +26,7 @@ npm test           # unit tests (Vitest)
 npm run lint
 npm run typecheck
 npm run build      # static site in dist/
+VITE_PASSWORDS=false npm run build   # the same, without presents and passwords
 ```
 
 ## Testing a round
@@ -42,6 +45,7 @@ npm run build      # static site in dist/
 | Season colours | `src/config/seasons.ts` |
 | Sprites drawn in code, tile frame numbers | `src/config/sprites.ts`, `src/config/tiles.ts`, see `docs/ASSETS.md` |
 | Save, round flow and the password check | `src/state/` |
+| The `VITE_PASSWORDS` flag | `src/config/features.ts` |
 | Scenes (title, round, end screen, final, minigame menu) | `src/scenes/` |
 | Minigames | `src/minigames/` |
 
