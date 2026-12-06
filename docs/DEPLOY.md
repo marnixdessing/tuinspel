@@ -15,6 +15,16 @@ The build uses relative paths (`base: './'`), so the repository name doesn't mat
 
 Push to `main`. The workflow lints, runs the tests, builds and deploys. A failing test stops the deploy.
 
+## Without presents
+
+To deploy a version that plays all rounds without stopping for a password, add this to the `npm run build` step in `.github/workflows/deploy.yml`:
+
+```yaml
+      - run: npm run build
+        env:
+          VITE_PASSWORDS: 'false'
+```
+
 ## QR code
 
 Generate a PNG for the live URL to print with the poem:
@@ -27,7 +37,7 @@ Scan it with a phone before printing.
 
 ## Before printing
 
-- Set the present numbers in `src/config/rounds.ts`.
+- Set the passwords in `src/config/rounds.ts` and put one in each of the presents that holds a password (see the README). Skip this for a build without presents.
 - Play through once on a phone, ideally the phone it will be played on.
 - Clear the save on that phone (hold the title for 3 seconds) so the game starts at the beginning.
 
@@ -37,4 +47,4 @@ The sieve (in the "Minispellen" menu) can also be moved by shaking the phone. Br
 
 ## Public repository
 
-The source, the avatar image and the present numbers are public. The game never names the presents, only their numbers.
+The source, the avatar image and the passwords are public: anyone who finds the repository can read them. The game never names what is in the presents.

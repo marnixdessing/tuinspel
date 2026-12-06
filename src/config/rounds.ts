@@ -1,3 +1,4 @@
+import { PASSWORDS_ENABLED } from './features';
 import type { Spot } from './garden';
 import type { Season } from './seasons';
 
@@ -22,7 +23,7 @@ export const ROUNDS: RoundConfig[] = [
 
 // One of these, found in the presents, starts the next round. Any of them
 // works after any round, so the presents can be opened in any order.
-export const PASSWORDS = ['multitool', 'winter', 'bloembol'];
+export const PASSWORDS: string[] = PASSWORDS_ENABLED ? ['multitool', 'winter', 'bloembol'] : [];
 
 // Season and spot for a minigame played on its own from the menu.
 export const FREE_PLAY: Record<MinigameKey, { season: Season; spot: Spot }> = {
