@@ -17,7 +17,7 @@ describe('isPassword', () => {
   it('accepts them typed loosely', () => {
     expect(isPassword('MultiTool')).toBe(true);
     expect(isPassword('multi tool')).toBe(true);
-    expect(isPassword('ecolóog ')).toBe(true);
+    expect(isPassword('blóembol ')).toBe(true);
   });
 
   it('refuses anything else', () => {
